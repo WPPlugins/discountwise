@@ -1,0 +1,680 @@
+/* DiscountWise admin screens */
+
+.dw-mode-hint {
+	color: #50575e;
+	margin: 8px 0 16px;
+}
+
+/* Rules list */
+.dw-rules-wrap .dw-drag {
+	cursor: move;
+	color: #a7aaad;
+	margin-right: 8px;
+	vertical-align: middle;
+}
+
+.dw-rules-wrap tr.ui-sortable-helper {
+	background: #fff;
+	box-shadow: 0 2px 8px rgba( 0, 0, 0, 0.15 );
+}
+
+.dw-priority-value {
+	display: inline-block;
+	min-width: 24px;
+	color: #50575e;
+}
+
+.dw-badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 10px;
+	font-size: 12px;
+	line-height: 1.8;
+}
+
+.dw-badge-on {
+	background: #edfaef;
+	color: #00701c;
+	border: 1px solid #00a32a;
+}
+
+.dw-badge-off {
+	background: #f0f0f1;
+	color: #646970;
+	border: 1px solid #c3c4c7;
+}
+
+.dw-muted {
+	color: #a7aaad;
+}
+
+/* Rule form */
+.dw-rule-form-wrap .dw-wide,
+.dw-rule-form-wrap .wc-product-search {
+	min-width: 360px;
+	max-width: 100%;
+}
+
+.dw-amount-suffix {
+	margin-left: 6px;
+	font-weight: 600;
+	color: #50575e;
+}
+
+.dw-tiers-table {
+	border-collapse: collapse;
+	margin: 4px 0 8px;
+}
+
+.dw-tiers-table th,
+.dw-tiers-table td {
+	text-align: left;
+	padding: 4px 12px 4px 0;
+	font-weight: normal;
+}
+
+.dw-tiers-table thead th {
+	color: #50575e;
+	font-size: 12px;
+}
+
+.dw-remove-tier {
+	color: #b32d2e;
+	font-size: 18px;
+	text-decoration: none;
+	cursor: pointer;
+	border: 0;
+	background: none;
+}
+
+.dw-template-note p {
+	margin: 0.5em 0;
+}
+
+/* Simple-mode templates grid */
+.dw-templates-intro {
+	max-width: 720px;
+	color: #50575e;
+}
+
+.dw-template-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 16px;
+	margin-top: 16px;
+	max-width: 960px;
+}
+
+.dw-template-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 20px;
+	text-align: center;
+}
+
+.dw-template-card .dashicons {
+	font-size: 32px;
+	width: 32px;
+	height: 32px;
+	color: #2271b1;
+}
+
+.dw-template-card h2 {
+	font-size: 15px;
+	margin: 10px 0 6px;
+}
+
+.dw-template-card p {
+	color: #50575e;
+	min-height: 4.5em;
+}
+
+/* "Why this price?" tester */
+.dw-tester-intro {
+	max-width: 720px;
+	color: #50575e;
+}
+
+.dw-tester-result {
+	margin-top: 20px;
+}
+
+.dw-tester-summary {
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 12px;
+	padding: 18px 22px;
+	margin-bottom: 16px;
+}
+
+.dw-tester-summary.has-discount {
+	background: #f6faf6;
+	border-color: #c9e7cd;
+}
+
+.dw-tester-final {
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+}
+
+.dw-tester-final-label {
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #646970;
+}
+
+.dw-tester-final-value {
+	font-size: 22px;
+}
+
+.dw-tester-final-value del {
+	color: #a7aaad;
+	font-size: 16px;
+	margin-right: 6px;
+}
+
+.dw-tester-context {
+	color: #50575e;
+	margin: 10px 0 0;
+}
+
+.dw-tester-math {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	max-width: 560px;
+	margin: 0 0 8px;
+	padding: 8px 8px 8px 32px;
+}
+
+.dw-tester-math li {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 6px 8px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.dw-tester-math li:last-child {
+	border-bottom: none;
+}
+
+.dw-tester-math .dw-math-label em {
+	color: #646970;
+	font-style: normal;
+	font-size: 12px;
+}
+
+.dw-tester-math .dw-math-running {
+	color: #646970;
+	margin-left: 10px;
+}
+
+.dw-tester-math .dw-math-final {
+	border-top: 2px solid #dcdcde;
+	font-size: 15px;
+}
+
+.dw-tester-table {
+	max-width: 960px;
+	margin-bottom: 20px;
+}
+
+.dw-pill {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 10px;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.dw-pill-applied {
+	background: #edfaef;
+	color: #00701c;
+}
+
+.dw-pill-skipped {
+	background: #fcf4e6;
+	color: #8a5700;
+}
+
+.dw-pill-no {
+	background: #f0f0f1;
+	color: #646970;
+}
+
+.dw-pill-detail {
+	display: inline-block;
+	margin-left: 8px;
+	color: #50575e;
+}
+
+/* ============================================================
+   Friendly cards UI (the Discounts list)
+   ============================================================ */
+.dw-cards-ui {
+	max-width: 900px;
+}
+
+.dw-page-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 10px 0 14px;
+}
+
+.dw-page-head h1 {
+	margin: 0;
+	font-size: 23px;
+}
+
+.dw-add-btn {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 6px;
+	border-radius: 8px !important;
+}
+
+.dw-add-btn .dashicons {
+	font-size: 17px;
+	width: 17px;
+	height: 17px;
+}
+
+.dw-cards-ui .dw-mode-hint {
+	color: #646970;
+	margin: 0 0 16px;
+}
+
+.dw-card-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.dw-card {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 12px;
+	padding: 14px 16px;
+	transition: box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.dw-card:hover {
+	box-shadow: 0 1px 8px rgba( 0, 0, 0, 0.07 );
+}
+
+.dw-card.is-off {
+	opacity: 0.55;
+}
+
+.dw-card .dw-drag {
+	color: #c3c4c7;
+	cursor: grab;
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+	flex: none;
+}
+
+.dw-card-placeholder {
+	border: 2px dashed #c3c4c7;
+	border-radius: 12px;
+	background: #f6f7f7;
+	margin-bottom: 10px;
+}
+
+.dw-card-icon {
+	width: 46px;
+	height: 46px;
+	border-radius: 11px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+}
+
+.dw-card-icon .dashicons {
+	font-size: 25px;
+	width: 25px;
+	height: 25px;
+}
+
+.dw-icon-blue { background: #e6f1fb; }
+.dw-icon-blue .dashicons { color: #2271b1; }
+.dw-icon-green { background: #eef6e1; }
+.dw-icon-green .dashicons { color: #3b6d11; }
+.dw-icon-purple { background: #efeefe; }
+.dw-icon-purple .dashicons { color: #534ab7; }
+.dw-icon-amber { background: #faeeda; }
+.dw-icon-amber .dashicons { color: #8a5700; }
+
+.dw-card-body {
+	flex: 1;
+	min-width: 0;
+}
+
+.dw-card-title {
+	font-size: 15px;
+	font-weight: 600;
+	color: #1d2327;
+	line-height: 1.3;
+}
+
+.dw-card-desc {
+	font-size: 13px;
+	color: #646970;
+	margin-top: 2px;
+}
+
+.dw-card-meta {
+	margin-top: 8px;
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.dw-chip {
+	font-size: 11px;
+	font-weight: 500;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+.dw-card-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: none;
+}
+
+.dw-toggle {
+	position: relative;
+	width: 42px;
+	height: 24px;
+	border-radius: 999px;
+	background: #c3c4c7;
+	border: none;
+	cursor: pointer;
+	padding: 0;
+	flex: none;
+	transition: background 0.15s ease;
+}
+
+.dw-toggle-knob {
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #fff;
+	transition: left 0.15s ease;
+}
+
+.dw-toggle.is-on {
+	background: #00a32a;
+}
+
+.dw-toggle.is-on .dw-toggle-knob {
+	left: 20px;
+}
+
+.dw-toggle.dw-busy {
+	opacity: 0.55;
+	cursor: default;
+}
+
+.dw-toggle:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.dw-edit-btn {
+	border-radius: 8px !important;
+}
+
+.dw-menu {
+	position: relative;
+}
+
+.dw-menu summary {
+	list-style: none;
+	cursor: pointer;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #646970;
+}
+
+.dw-menu summary::-webkit-details-marker {
+	display: none;
+}
+
+.dw-menu summary:hover {
+	background: #f0f0f1;
+}
+
+.dw-menu-pop {
+	position: absolute;
+	right: 0;
+	top: 38px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	box-shadow: 0 4px 14px rgba( 0, 0, 0, 0.12 );
+	padding: 5px;
+	min-width: 160px;
+	z-index: 20;
+}
+
+.dw-menu-pop a {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding: 8px 10px;
+	border-radius: 7px;
+	color: #1d2327;
+	text-decoration: none;
+	font-size: 13px;
+}
+
+.dw-menu-pop a:hover {
+	background: #f0f0f1;
+}
+
+.dw-menu-pop a.dw-del {
+	color: #b32d2e;
+}
+
+.dw-menu-pop .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.dw-empty {
+	text-align: center;
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 12px;
+	padding: 52px 24px;
+}
+
+.dw-empty .dashicons {
+	font-size: 42px;
+	width: 42px;
+	height: 42px;
+	color: #2271b1;
+}
+
+.dw-empty h2 {
+	margin: 14px 0 6px;
+	font-size: 18px;
+}
+
+.dw-empty p {
+	color: #646970;
+	margin: 0 0 18px;
+}
+
+.dw-empty .button {
+	margin: 0 4px;
+}
+
+/* ============================================================
+   Modern shell shared by EVERY DiscountWise admin screen
+   (scoped by the per-page body class WordPress adds, so it
+   also covers the shared-core Settings page without editing it)
+   ============================================================ */
+body[class*="_page_discountwise"] .wrap > h1 {
+	font-size: 23px;
+	font-weight: 600;
+	color: #1d2327;
+	margin: 6px 0 6px;
+}
+
+body[class*="_page_discountwise"] .wrap > .description,
+body[class*="_page_discountwise"] .dw-templates-intro,
+body[class*="_page_discountwise"] .dw-tester-intro {
+	color: #646970;
+	font-size: 14px;
+	max-width: 760px;
+	margin: 0 0 18px;
+}
+
+/* Inputs, selects, textareas */
+body[class*="_page_discountwise"] input[type="text"],
+body[class*="_page_discountwise"] input[type="number"],
+body[class*="_page_discountwise"] input[type="datetime-local"],
+body[class*="_page_discountwise"] input[type="search"],
+body[class*="_page_discountwise"] select,
+body[class*="_page_discountwise"] textarea {
+	border-radius: 8px;
+	border: 1px solid #dcdcde;
+	box-shadow: none;
+	padding: 6px 11px;
+	background: #fff;
+	color: #1d2327;
+}
+
+body[class*="_page_discountwise"] input[type="text"],
+body[class*="_page_discountwise"] input[type="number"],
+body[class*="_page_discountwise"] input[type="datetime-local"],
+body[class*="_page_discountwise"] input[type="search"],
+body[class*="_page_discountwise"] select:not([multiple]) {
+	min-height: 38px;
+}
+
+body[class*="_page_discountwise"] input:focus,
+body[class*="_page_discountwise"] select:focus,
+body[class*="_page_discountwise"] textarea:focus {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 2px rgba( 34, 113, 177, 0.18 );
+	outline: none;
+}
+
+/* Buttons */
+body[class*="_page_discountwise"] .button,
+body[class*="_page_discountwise"] .button-primary,
+body[class*="_page_discountwise"] .button-secondary {
+	border-radius: 8px;
+	padding: 4px 15px;
+	height: auto;
+	line-height: 2.1;
+}
+
+body[class*="_page_discountwise"] .button-primary {
+	background: #2271b1;
+	border-color: #2271b1;
+}
+
+body[class*="_page_discountwise"] .button-primary:hover {
+	background: #185a8d;
+	border-color: #185a8d;
+}
+
+/* Wrap each screen's main form in a soft card */
+body.discountwise_page_discountwise-add-rule .dw-rule-form-wrap form,
+body.discountwise_page_discountwise-why .dw-tester-form,
+body.discountwise_page_discountwise-settings form {
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 12px;
+	padding: 8px 26px 22px;
+	max-width: 860px;
+}
+
+body[class*="_page_discountwise"] .form-table th {
+	font-weight: 600;
+	color: #1d2327;
+	padding-top: 18px;
+}
+
+body[class*="_page_discountwise"] .form-table td {
+	padding-top: 14px;
+}
+
+/* Settings tabs, modern flat pills */
+body.discountwise_page_discountwise-settings .nav-tab-wrapper {
+	border-bottom: 1px solid #e2e4e7;
+	margin-bottom: 18px;
+	padding-bottom: 0;
+}
+
+body.discountwise_page_discountwise-settings .nav-tab {
+	border: 1px solid transparent;
+	background: transparent;
+	border-radius: 8px 8px 0 0;
+	color: #646970;
+	font-weight: 500;
+	margin: 0 4px -1px 0;
+}
+
+body.discountwise_page_discountwise-settings .nav-tab:hover {
+	background: #f0f0f1;
+	color: #1d2327;
+}
+
+body.discountwise_page_discountwise-settings .nav-tab-active,
+body.discountwise_page_discountwise-settings .nav-tab-active:hover {
+	background: #fff;
+	border-color: #e2e4e7;
+	border-bottom-color: #fff;
+	color: #1d2327;
+}
+
+/* Templates + tester cards: same radius as the discount cards */
+body[class*="_page_discountwise"] .dw-template-card {
+	border: 1px solid #e2e4e7;
+	border-radius: 12px;
+	background: #fff;
+	transition: box-shadow 0.15s ease;
+}
+
+body[class*="_page_discountwise"] .dw-template-card:hover {
+	box-shadow: 0 1px 8px rgba( 0, 0, 0, 0.07 );
+}
+
+body[class*="_page_discountwise"] .dw-template-card .dashicons {
+	color: #2271b1;
+}
+
+body[class*="_page_discountwise"] .dw-tester-summary,
+body[class*="_page_discountwise"] .dw-tester-math,
+body[class*="_page_discountwise"] .dw-tester-table {
+	border-radius: 12px;
+}
