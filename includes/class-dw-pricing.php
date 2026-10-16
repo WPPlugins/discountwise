@@ -23,6 +23,11 @@
  * starting at 1 shows everywhere); cart lines evaluate at their line
  * quantity — that is where tier thresholds kick in.
  *
+ * PriceWise (made-to-measure prices): percentage, amount and quantity-tier
+ * rules come off the finished calculated price, at the line quantity, and a
+ * set-price rule sets the product price the calculator starts from. See
+ * calculator_base_price() and calculated_result().
+ *
  * @package DiscountWise
  */
 
@@ -37,6 +42,9 @@ class DiscountWise_Pricing {
 
 	/** @var DiscountWise_Rule_Engine|null Built lazily on the first price filter. */
 	private $engine = null;
+
+	/** @var DiscountWise_Rule_Engine[] Engines over part of the rules, for PriceWise prices: 'set' and 'line'. */
+	private $part_engines = array();
 
 	/** @var array<string, array|false> Memo: "{product}:{qty}:{user}" => engine result (false = not priceable). */
 	private $memo = array();
@@ -77,6 +85,10 @@ class DiscountWise_Pricing {
 
 		// Cart math: quantity-aware evaluation per line (tiers live here).
 		add_action( 'woocommerce_before_calculate_totals', array( $this, 'adjust_cart_prices' ), 50 );
+
+		// PriceWise: discounts on calculated (made-to-measure) prices.
+		add_filter( 'pwcp_base_price', array( $this, 'calculator_base_price' ), 10, 2 );
+		add_filter( 'pwcp_price_after_discounts', array( $this, 'calculated_price_after_discounts' ), 10, 3 );
 
 		// Any rules/settings write invalidates the per-request memo too.
 		add_action( 'discountwise_rules_changed', array( $this, 'reset_runtime_cache' ) );
@@ -170,12 +182,118 @@ class DiscountWise_Pricing {
 				continue; // Free line; DiscountWise_Cart zeroes it at priority 55.
 			}
 
-			$result = $this->result_for( $item['data'], (int) $item['quantity'] );
+			$result = $this->result_for_line( $item );
 			if ( $result && ! empty( $result['applied'] ) ) {
 				$item['data']->set_price( $result['price'] );
 				$this->lock_cart_product( $item['data'] );
+			} elseif ( null !== self::calculated_line_price( $item ) ) {
+				// PriceWise priced this line. Keep its price, and keep our price
+				// filter from swapping in the product's own price.
+				$item['data']->set_price( self::calculated_line_price( $item ) );
+				$this->lock_cart_product( $item['data'] );
 			}
 		}
+	}
+
+	/**
+	 * The engine result for one cart line. A PriceWise line is discounted on
+	 * its calculated price. A line from a PriceWise that built its price on
+	 * our already-discounted product price (before 2.5.3, free before 2.0.5)
+	 * gets null, so it keeps that price and is never discounted twice.
+	 *
+	 * @param array $item Cart item.
+	 * @return array|null Engine result, or null when the line keeps its price.
+	 */
+	public function result_for_line( $item ) {
+		$calculated = self::calculated_line_price( $item );
+		if ( null === $calculated ) {
+			return $this->result_for( $item['data'], (int) $item['quantity'] );
+		}
+		if ( empty( $item['pwcp_calculator_data']['line_discounts'] ) ) {
+			return null;
+		}
+		return $this->calculated_result( $item['data'], $calculated, (int) $item['quantity'] );
+	}
+
+	/**
+	 * The price PriceWise worked out for a cart line, or null when PriceWise
+	 * does not price it (or is not running).
+	 *
+	 * @param array $item Cart item.
+	 * @return float|null
+	 */
+	public static function calculated_line_price( $item ) {
+		if ( ! defined( 'PWCP_PLUGIN_VERSION' ) || empty( $item['pwcp_calculator_data']['calculated_price'] ) ) {
+			return null;
+		}
+		$price = (float) $item['pwcp_calculator_data']['calculated_price'];
+		return $price > 0 ? $price : null;
+	}
+
+	/**
+	 * pwcp_base_price: the product price a PriceWise calculator starts from.
+	 * Our percentage, amount and quantity discounts come off the finished
+	 * calculated price instead (calculated_result()), so they are taken back
+	 * out here or they would count twice. A set-price rule (e.g. a trade
+	 * price for a role) does set this price.
+	 *
+	 * @param float      $price   The price PriceWise read.
+	 * @param WC_Product $product Product or variation.
+	 * @return float
+	 */
+	public function calculator_base_price( $price, $product ) {
+		if ( $this->should_skip() || ! $product instanceof WC_Product ) {
+			return $price;
+		}
+		$result = $this->result_for( $product );
+		if ( ! $result || empty( $result['applied'] ) ) {
+			return $price;
+		}
+		$set = $this->engine_for( 'set' )->evaluate( $this->context_for( $product ) );
+		return ! empty( $set['applied'] ) ? $set['price'] : $result['base'];
+	}
+
+	/**
+	 * pwcp_price_after_discounts: the calculated price with our discounts, as
+	 * the product page shows it and the cart will charge it.
+	 *
+	 * @param float      $price    Calculated unit price.
+	 * @param WC_Product $product  Product or variation.
+	 * @param int        $quantity Quantity on the product page.
+	 * @return float
+	 */
+	public function calculated_price_after_discounts( $price, $product, $quantity = 1 ) {
+		if ( $this->should_skip() || ! $product instanceof WC_Product ) {
+			return $price;
+		}
+		$result = $this->calculated_result( $product, $price, $quantity );
+		return ( $result && ! empty( $result['applied'] ) ) ? $result['price'] : $price;
+	}
+
+	/**
+	 * Percentage, amount and quantity-tier rules applied to a calculated
+	 * unit price, at a quantity. Set-price rules are left out: they already
+	 * set the price the calculator started from. Memoized like result_for().
+	 *
+	 * @param WC_Product $product  Product or variation.
+	 * @param float      $price    Calculated unit price.
+	 * @param int        $quantity Line quantity.
+	 * @return array|null Engine result, or null when there is no price.
+	 */
+	public function calculated_result( $product, $price, $quantity = 1 ) {
+		$price    = round( (float) $price, 4 );
+		$quantity = max( 1, (int) $quantity );
+		$memo_key = 'calc:' . $product->get_id() . ':' . $quantity . ':' . get_current_user_id() . ':' . $price;
+
+		if ( isset( $this->memo[ $memo_key ] ) ) {
+			return false === $this->memo[ $memo_key ] ? null : $this->memo[ $memo_key ];
+		}
+
+		$context = $price > 0 ? $this->context_for( $product, $quantity, $price ) : null;
+		$result  = null === $context ? false : $this->engine_for( 'line' )->evaluate( $context );
+
+		$this->memo[ $memo_key ] = $result;
+		return false === $result ? null : $result;
 	}
 
 	/**
@@ -234,10 +352,11 @@ class DiscountWise_Pricing {
 	 *
 	 * @param WC_Product $product  Product object.
 	 * @param int        $quantity Line quantity.
+	 * @param float|null $base     Price to discount instead of the product's own (a calculated price).
 	 * @return array|null Null when the product has no usable base price.
 	 */
-	public function context_for( $product, $quantity = 1 ) {
-		$base = $this->base_price( $product );
+	public function context_for( $product, $quantity = 1, $base = null ) {
+		$base = null === $base ? $this->base_price( $product ) : (float) $base;
 		if ( $base <= 0 ) {
 			return null;
 		}
@@ -341,9 +460,10 @@ class DiscountWise_Pricing {
 	 * e.g. right after an admin save).
 	 */
 	public function reset_runtime_cache() {
-		$this->memo        = array();
-		$this->engine      = null;
-		$this->cart_locked = new SplObjectStorage();
+		$this->memo         = array();
+		$this->engine       = null;
+		$this->part_engines = array();
+		$this->cart_locked  = new SplObjectStorage();
 	}
 
 	/**
@@ -357,6 +477,27 @@ class DiscountWise_Pricing {
 			$this->engine = new DiscountWise_Rule_Engine( $blob['rules'], $blob['mode'] );
 		}
 		return $this->engine;
+	}
+
+	/**
+	 * An engine over part of the rules, for PriceWise prices: 'set' holds only
+	 * the set-price rules, 'line' everything else. Built once per request.
+	 *
+	 * @param string $part 'set' or 'line'.
+	 * @return DiscountWise_Rule_Engine
+	 */
+	private function engine_for( $part ) {
+		if ( ! isset( $this->part_engines[ $part ] ) ) {
+			$blob  = $this->repository->compiled_ruleset();
+			$rules = array();
+			foreach ( $blob['rules'] as $rule ) {
+				if ( ( 'fixed_price' === $rule['type'] ) === ( 'set' === $part ) ) {
+					$rules[] = $rule;
+				}
+			}
+			$this->part_engines[ $part ] = new DiscountWise_Rule_Engine( $rules, $blob['mode'] );
+		}
+		return $this->part_engines[ $part ];
 	}
 
 	/**

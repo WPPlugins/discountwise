@@ -149,7 +149,7 @@ class DiscountWise_Display {
 		}
 
 		$product = $cart_item['data'];
-		$result  = $this->plugin->pricing->result_for( $product, (int) $cart_item['quantity'] );
+		$result  = $this->plugin->pricing->result_for_line( $cart_item );
 		if ( ! $result ) {
 			return $price_html;
 		}
@@ -214,7 +214,7 @@ class DiscountWise_Display {
 			}
 
 			$quantity = (int) $item['quantity'];
-			$result   = $this->plugin->pricing->result_for( $item['data'], $quantity );
+			$result   = $this->plugin->pricing->result_for_line( $item );
 			if ( ! $result ) {
 				continue;
 			}
@@ -253,6 +253,45 @@ class DiscountWise_Display {
 
 		$rule = $this->matching_tier_rule( $product );
 		if ( null === $rule ) {
+			return;
+		}
+
+		/**
+		 * Whether a calculator (PriceWise) works this product's price out, so
+		 * the table shows what comes off each item rather than a unit price
+		 * the customer never pays.
+		 *
+		 * @param bool       $calculated Default false.
+		 * @param WC_Product $product    The product.
+		 */
+		if ( apply_filters( 'discountwise_price_is_calculated', false, $product ) ) {
+			$rows = array();
+			foreach ( $rule['tiers'] as $tier ) {
+				$rows[] = array(
+					'range'      => null === $tier['max']
+						/* translators: %d: minimum quantity */
+						? sprintf( __( '%d+', 'discountwise' ), $tier['min'] )
+						/* translators: 1: minimum quantity, 2: maximum quantity */
+						: sprintf( __( '%1$d-%2$d', 'discountwise' ), $tier['min'], $tier['max'] ),
+					'price_html' => 'percentage' === $rule['tier_type']
+						/* translators: %s: percentage taken off each item */
+						? esc_html( sprintf( __( '%s%% off', 'discountwise' ), wc_format_localized_decimal( $tier['amount'] ) ) )
+						/* translators: %s: amount taken off each item */
+						: sprintf( esc_html__( '%s off', 'discountwise' ), wc_price( $tier['amount'] ) ),
+					'save_html'  => '',
+				);
+			}
+			wc_get_template(
+				'quantity-table.php',
+				array(
+					'rows'          => $rows,
+					'product'       => $product,
+					'rule'          => $rule,
+					'price_heading' => __( 'Off each item', 'discountwise' ),
+				),
+				'discountwise/',
+				DISCOUNTWISE_PLUGIN_DIR . 'templates/'
+			);
 			return;
 		}
 

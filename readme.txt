@@ -2,9 +2,9 @@
 Contributors: hamzaafridi05, devtonicstudios
 Tags: bulk discount, quantity discount, role based pricing, discount rules, woocommerce
 Requires at least: 5.8
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,11 @@ If your theme uses standard WooCommerce template hooks, yes. It is tested with S
 
 == Changelog ==
 
+= 1.0.1 - 2026-09-27 =
+* Fix: with PriceWise running, a rule set a made-to-order item back to the product's own price in the basket, so a sign the calculator priced at $740 was charged $166.50. DiscountWise now keeps the calculated price.
+* New: discounts on calculated prices (PriceWise). Percentage, amount and quantity-tier rules come off the finished calculated price at the basket quantity, a set-price rule sets the price the calculator starts from, and the quantity table on those products shows what comes off each item.
+* Tested up to WordPress 7.1 and WooCommerce 11.1.
+
 = 1.0.0 - 2026-07-01 =
 * Initial release.
 * Percentage, fixed-amount, and fixed-price discounts for products, categories, and storewide.
@@ -122,6 +127,9 @@ If your theme uses standard WooCommerce template hooks, yes. It is tested with S
 * HPOS and block cart support. No external calls.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Discounts now work on PriceWise calculated prices, and the basket keeps the calculated price. Your rules and settings are untouched.
 
 = 1.0.0 =
 First release of DiscountWise.
