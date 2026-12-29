@@ -93,12 +93,17 @@ if ( ! class_exists( Settings_Page::class ) ) :
 		 * @param array  $field {
 		 *     @type string   $id          Field id (key inside the option array). Required.
 		 *     @type string   $label       Translated label. Required.
-		 *     @type string   $type        text|number|checkbox|select|textarea. Default 'text'.
+		 *     @type string   $type        text|number|checkbox|select|textarea|locked. Default 'text'.
+		 *                                 A locked field shows a setting the plugin does not have
+		 *                                 (one from its Pro version): drawn disabled and without a
+		 *                                 name, never read and never saved.
 		 *     @type mixed    $default     Default value. Checkboxes use 'yes'/'no'.
 		 *     @type string   $description Help text under the field.
 		 *     @type array    $options     value => label pairs (select only).
 		 *     @type string   $placeholder Placeholder (text/number).
 		 *     @type callable $sanitize    Override sanitizer: fn( $raw ) => clean.
+		 *     @type string   $control     Locked fields: the control it is drawn as, text|select|checkbox.
+		 *     @type string   $badge       Locked fields: HTML shown under the label (e.g. a "Pro" badge).
 		 * }
 		 * @return $this
 		 */
@@ -115,6 +120,8 @@ if ( ! class_exists( Settings_Page::class ) ) :
 					'options'     => array(),
 					'placeholder' => '',
 					'sanitize'    => null,
+					'control'     => 'text',
+					'badge'       => '',
 				),
 				$field
 			);
@@ -214,8 +221,7 @@ if ( ! class_exists( Settings_Page::class ) ) :
 			$stored = get_option( $this->args['option_name'], array() );
 			$stored = is_array( $stored ) ? $stored : array();
 
-			$tab_fields = isset( $this->fields[ $active_tab ] ) ? $this->fields[ $active_tab ] : array();
-			foreach ( $tab_fields as $field ) {
+			foreach ( $this->savable_fields( $active_tab ) as $field ) {
 				$id            = $field['id'];
 				$value         = isset( $raw[ $id ] ) ? $raw[ $id ] : null;
 				$stored[ $id ] = $this->sanitize_field( $field, $value );
@@ -316,7 +322,7 @@ if ( ! class_exists( Settings_Page::class ) ) :
 						?>
 					</table>
 
-					<?php if ( ! empty( $tab_fields ) ) : ?>
+					<?php if ( ! empty( $this->savable_fields( $active_tab ) ) ) : ?>
 						<?php submit_button(); ?>
 					<?php endif; ?>
 				</form>
@@ -332,6 +338,11 @@ if ( ! class_exists( Settings_Page::class ) ) :
 		 * @param array $field Field definition.
 		 */
 		private function render_field_row( array $field ) {
+			if ( 'locked' === $field['type'] ) {
+				$this->render_locked_row( $field );
+				return;
+			}
+
 			$id    = $field['id'];
 			$name  = $this->args['option_name'] . '[' . $id . ']';
 			$value = $this->get_value( $id );
@@ -396,6 +407,81 @@ if ( ! class_exists( Settings_Page::class ) ) :
 				</td>
 			</tr>
 			<?php
+		}
+
+		/**
+		 * One locked field: its label with the badge, its control disabled and without a name
+		 * (so a browser sends nothing for it), showing the field's default, and what it does.
+		 *
+		 * @param array $field Field definition.
+		 */
+		private function render_locked_row( array $field ) {
+			$id = 'dtc-locked-' . $field['id'];
+			?>
+			<tr class="dtc-locked-row">
+				<th scope="row">
+					<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $field['label'] ); ?></label>
+					<?php echo wp_kses_post( $field['badge'] ); ?>
+				</th>
+				<td>
+					<?php
+					switch ( $field['control'] ) {
+						case 'checkbox':
+							?>
+							<label>
+								<input type="checkbox" id="<?php echo esc_attr( $id ); ?>" disabled <?php checked( 'yes', $field['default'] ); ?>>
+								<?php echo esc_html( $field['description'] ); ?>
+							</label>
+							<?php
+							break;
+
+						case 'select':
+							?>
+							<select id="<?php echo esc_attr( $id ); ?>" disabled>
+								<?php foreach ( $field['options'] as $opt_value => $opt_label ) : ?>
+									<option value="<?php echo esc_attr( $opt_value ); ?>" <?php selected( $opt_value, $field['default'] ); ?>>
+										<?php echo esc_html( $opt_label ); ?>
+									</option>
+								<?php endforeach; ?>
+							</select>
+							<?php
+							break;
+
+						case 'text':
+						default:
+							?>
+							<input type="text" class="regular-text" id="<?php echo esc_attr( $id ); ?>" value="" disabled
+								placeholder="<?php echo esc_attr( $field['placeholder'] ); ?>">
+							<?php
+							break;
+					}
+
+					if ( 'checkbox' !== $field['control'] && '' !== $field['description'] ) {
+						echo '<p class="description">' . esc_html( $field['description'] ) . '</p>';
+					}
+					?>
+				</td>
+			</tr>
+			<?php
+		}
+
+		/**
+		 * The fields of a tab that are saved: every one but the locked ones.
+		 *
+		 * @param string $tab Tab id.
+		 * @return array[]
+		 */
+		private function savable_fields( $tab ) {
+			$tab_fields = isset( $this->fields[ $tab ] ) ? $this->fields[ $tab ] : array();
+
+			return array_values(
+				array_filter(
+					$tab_fields,
+					function ( $field ) {
+						return 'locked' !== $field['type'];
+					}
+				)
+			);
 		}
 
 		/**

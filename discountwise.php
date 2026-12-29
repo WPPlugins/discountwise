@@ -3,7 +3,7 @@
  * Plugin Name: DiscountWise - Bulk Discounts, Quantity & Role Based Pricing for WooCommerce
  * Plugin URI: https://devtonicstudios.com/discountwise
  * Description: The fast, B2B-ready discount plugin: percentage and fixed discounts for products, categories or the whole store, with scheduling and zero slowdown on big catalogs.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: DevTonic Studios
  * Author URI: https://devtonicstudios.com
  * Text Domain: discountwise
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'DISCOUNTWISE_PLUGIN_FILE', __FILE__ );
 define( 'DISCOUNTWISE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DISCOUNTWISE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'DISCOUNTWISE_VERSION', '1.0.1' );
+define( 'DISCOUNTWISE_VERSION', '1.0.2' );
 
 require_once DISCOUNTWISE_PLUGIN_DIR . 'core/loader.php';
 require_once DISCOUNTWISE_PLUGIN_DIR . 'includes/class-dw-install.php';

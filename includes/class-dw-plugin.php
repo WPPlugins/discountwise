@@ -12,6 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class DiscountWise_Plugin {
 
+	/** The DiscountWise Pro page. */
+	const PRO_URL = 'https://devtonicstudios.com/discountwise/';
+
 	/** @var DiscountWise_Plugin|null */
 	private static $instance = null;
 
@@ -103,6 +106,7 @@ final class DiscountWise_Plugin {
 			require_once DISCOUNTWISE_PLUGIN_DIR . 'admin/class-dw-admin-rule-form.php';
 			require_once DISCOUNTWISE_PLUGIN_DIR . 'admin/class-dw-admin-tester.php';
 			require_once DISCOUNTWISE_PLUGIN_DIR . 'admin/class-dw-admin-templates.php';
+			require_once DISCOUNTWISE_PLUGIN_DIR . 'admin/class-dw-admin-tools.php';
 			require_once DISCOUNTWISE_PLUGIN_DIR . 'admin/class-dw-admin.php';
 
 			$this->admin = new DiscountWise_Admin( $this );
@@ -205,12 +209,105 @@ final class DiscountWise_Plugin {
 			)
 		);
 
+		if ( is_admin() ) {
+			$this->register_pro_settings();
+		}
+
 		// "More from DevTonic" panel under the settings form.
 		add_action(
 			$this->core->hook( 'settings_after_discountwise-settings' ),
 			function () {
 				$this->core->admin_ui()->render_cross_promo();
 			}
+		);
+	}
+
+	/**
+	 * DiscountWise Pro's own settings tab, Catalog mode, shown where Pro has it with each setting
+	 * locked: they only show what Pro adds, are never saved, and nothing in this plugin reads them.
+	 */
+	private function register_pro_settings() {
+		$this->settings_page->add_tab( 'catalog', __( 'Catalog mode', 'discountwise' ) );
+
+		$this->settings_page->add_field(
+			'catalog',
+			array(
+				'id'          => 'hide_price_mode',
+				'type'        => 'locked',
+				'control'     => 'select',
+				'badge'       => self::pro_badge( 'settings-catalog' ),
+				'label'       => __( 'Hide prices from', 'discountwise' ),
+				'default'     => 'off',
+				'options'     => array(
+					'off'    => __( 'Nobody (prices always shown)', 'discountwise' ),
+					'guests' => __( 'Guests (visitors who are not logged in)', 'discountwise' ),
+				),
+				'description' => __( 'Show a message instead of the price. Ideal for "log in to see pricing" B2B catalogs.', 'discountwise' ),
+			)
+		);
+
+		$this->settings_page->add_field(
+			'catalog',
+			array(
+				'id'          => 'catalog_message',
+				'type'        => 'locked',
+				'control'     => 'text',
+				'badge'       => self::pro_badge( 'settings-catalog' ),
+				'label'       => __( 'Message shown instead of the price', 'discountwise' ),
+				'placeholder' => __( 'Log in to see prices', 'discountwise' ),
+				'description' => __( 'Used when a price is hidden. Leave empty to use the default.', 'discountwise' ),
+			)
+		);
+
+		$this->settings_page->add_field(
+			'catalog',
+			array(
+				'id'          => 'hide_atc_mode',
+				'type'        => 'locked',
+				'control'     => 'select',
+				'badge'       => self::pro_badge( 'settings-catalog' ),
+				'label'       => __( 'Hide the Add to cart button from', 'discountwise' ),
+				'default'     => 'off',
+				'options'     => array(
+					'off'    => __( 'Nobody (anyone can buy)', 'discountwise' ),
+					'guests' => __( 'Guests (visitors who are not logged in)', 'discountwise' ),
+				),
+				'description' => __( 'Turns the store into a browse-only catalog for those visitors until they log in.', 'discountwise' ),
+			)
+		);
+	}
+
+	/**
+	 * The DiscountWise Pro page, marked with the screen that sent the visit.
+	 *
+	 * @param string $place Which screen the link is on.
+	 * @return string
+	 */
+	public static function pro_url( $place ) {
+		return add_query_arg(
+			array(
+				'utm_source'   => 'wporg',
+				'utm_medium'   => 'plugin',
+				'utm_campaign' => 'lite',
+				'utm_content'  => sanitize_key( $place ),
+			),
+			self::PRO_URL
+		);
+	}
+
+	/**
+	 * The small "Pro" badge next to something only DiscountWise Pro has. It opens the Pro page,
+	 * and is shown only on this plugin's own screens.
+	 *
+	 * @param string $place Which screen the badge is on.
+	 * @return string
+	 */
+	public static function pro_badge( $place ) {
+		return sprintf(
+			'<a href="%1$s" target="_blank" rel="noopener noreferrer" class="dw-pro-badge" title="%2$s">%3$s</a>',
+			esc_url( self::pro_url( $place ) ),
+			esc_attr__( 'In DiscountWise Pro. Opens the Pro page.', 'discountwise' ),
+			esc_html__( 'Pro', 'discountwise' )
 		);
 	}
 

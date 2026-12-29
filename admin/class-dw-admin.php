@@ -26,11 +26,15 @@ class DiscountWise_Admin {
 	/** @var DiscountWise_Admin_Templates */
 	private $templates;
 
+	/** @var DiscountWise_Admin_Tools */
+	private $tools;
+
 	public function __construct( DiscountWise_Plugin $plugin ) {
 		$this->plugin    = $plugin;
 		$this->form      = new DiscountWise_Admin_Rule_Form( $plugin );
 		$this->tester    = new DiscountWise_Admin_Tester( $plugin );
 		$this->templates = new DiscountWise_Admin_Templates( $plugin );
+		$this->tools     = new DiscountWise_Admin_Tools( $plugin );
 	}
 
 	/**
@@ -46,6 +50,33 @@ class DiscountWise_Admin {
 		add_action( 'admin_post_discountwise_rule_action', array( $this, 'handle_rule_action' ) );
 		add_action( 'wp_ajax_discountwise_save_priorities', array( $this, 'ajax_save_priorities' ) );
 		add_action( 'wp_ajax_discountwise_toggle_rule', array( $this, 'ajax_toggle_rule' ) );
+
+		add_filter( 'plugin_action_links_' . plugin_basename( DISCOUNTWISE_PLUGIN_FILE ), array( $this, 'plugin_action_links' ) );
+	}
+
+	/**
+	 * Plugins screen: Settings first, Upgrade to Pro last.
+	 *
+	 * @param array $links Existing row links.
+	 * @return array
+	 */
+	public function plugin_action_links( $links ) {
+		array_unshift(
+			$links,
+			sprintf(
+				'<a href="%s">%s</a>',
+				esc_url( admin_url( 'admin.php?page=discountwise-settings' ) ),
+				esc_html__( 'Settings', 'discountwise' )
+			)
+		);
+
+		$links[] = sprintf(
+			'<a href="%s" target="_blank" rel="noopener noreferrer" style="color:#0066FF;font-weight:600;">%s</a>',
+			esc_url( DiscountWise_Plugin::pro_url( 'plugins-screen' ) ),
+			esc_html__( 'Upgrade to Pro', 'discountwise' )
+		);
+
+		return $links;
 	}
 
 	/**
@@ -96,6 +127,28 @@ class DiscountWise_Admin {
 			'manage_woocommerce',
 			'discountwise-why',
 			array( $this->tester, 'render' )
+		);
+
+		// DiscountWise Pro's two pages, where Pro has them, marked Pro in the menu.
+		$pro_tag = ' <span class="dw-menu-pro" style="display:inline-block;margin-left:2px;padding:0 6px;border-radius:9px;background:#2271b1;color:#fff;font-size:10px;font-weight:600;line-height:17px;vertical-align:1px;">'
+			. esc_html__( 'Pro', 'discountwise' ) . '</span>';
+
+		add_submenu_page(
+			'discountwise',
+			__( 'Reports', 'discountwise' ),
+			__( 'Reports', 'discountwise' ) . $pro_tag,
+			'manage_woocommerce',
+			'discountwise-reports',
+			array( $this->tools, 'render_reports' )
+		);
+
+		add_submenu_page(
+			'discountwise',
+			__( 'Import / Export', 'discountwise' ),
+			__( 'Import / Export', 'discountwise' ) . $pro_tag,
+			'manage_woocommerce',
+			'discountwise-tools',
+			array( $this->tools, 'render' )
 		);
 	}
 
@@ -478,6 +531,8 @@ class DiscountWise_Admin {
 			'discountwise_page_discountwise-add-rule',
 			'discountwise_page_discountwise-templates',
 			'discountwise_page_discountwise-why',
+			'discountwise_page_discountwise-reports',
+			'discountwise_page_discountwise-tools',
 			'discountwise_page_discountwise-settings',
 		);
 

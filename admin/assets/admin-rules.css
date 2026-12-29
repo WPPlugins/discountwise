@@ -678,3 +678,212 @@ body[class*="_page_discountwise"] .dw-tester-math,
 body[class*="_page_discountwise"] .dw-tester-table {
 	border-radius: 12px;
 }
+
+/* On a phone WordPress makes form boxes full width, but these wide ones kept a 360px floor
+   and ran past the screen. */
+@media screen and (max-width: 782px) {
+	.dw-rule-form-wrap .dw-wide,
+	.dw-rule-form-wrap .wc-product-search,
+	.dw-rule-form-wrap .dw-pro-input {
+		min-width: 0;
+		width: 100%;
+	}
+}
+
+/* On a narrow phone the soft card around each form took 52px of the screen, and the longest
+   choices in a list were cut off at the box's edge: the form sits on the page instead. */
+@media screen and (max-width: 600px) {
+	body.discountwise_page_discountwise-add-rule .dw-rule-form-wrap form,
+	body.discountwise_page_discountwise-why .dw-tester-form,
+	body.discountwise_page_discountwise-settings form {
+		background: transparent;
+		border: 0;
+		padding: 0;
+	}
+}
+
+/* ============================================================
+   DiscountWise Pro, shown where Pro has it: the badge, and Pro's
+   options locked. Grey, but easy to read: WordPress fades
+   disabled boxes and buttons until their words are too faint.
+   ============================================================ */
+.dw-pro-badge {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 1px 8px;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1.7;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #fff !important;
+	background: #1e3a8a;
+	border-radius: 10px;
+	text-decoration: none;
+	vertical-align: middle;
+}
+
+.dw-pro-badge:hover,
+.dw-pro-badge:focus {
+	background: #172554;
+	color: #fff !important;
+}
+
+/* Under a row's title, on the rule form and the settings page. */
+.form-table th .dw-pro-badge {
+	display: block;
+	width: fit-content;
+	margin: 6px 0 0;
+}
+
+body[class*="_page_discountwise"] .dw-pro-locked input:disabled,
+body[class*="_page_discountwise"] .dw-pro-locked textarea:disabled,
+body[class*="_page_discountwise"] .dw-pro-locked select:disabled,
+body[class*="_page_discountwise"] .dtc-locked-row input:disabled,
+body[class*="_page_discountwise"] .dtc-locked-row select:disabled {
+	background: #f6f7f7;
+	border-color: #dcdcde;
+	color: #50575e;
+	opacity: 1;
+	cursor: not-allowed;
+}
+
+body[class*="_page_discountwise"] .dw-pro-locked input:disabled::placeholder,
+body[class*="_page_discountwise"] .dw-pro-locked textarea:disabled::placeholder,
+body[class*="_page_discountwise"] .dtc-locked-row input:disabled::placeholder {
+	color: #646970;
+	opacity: 1;
+}
+
+body[class*="_page_discountwise"] .dw-pro-locked .button:disabled {
+	background: #f6f7f7 !important;
+	border-color: #dcdcde !important;
+	color: #50575e !important;
+	cursor: not-allowed;
+}
+
+body[class*="_page_discountwise"] .dw-pro-locked label,
+body[class*="_page_discountwise"] .dtc-locked-row td label {
+	color: #50575e;
+	cursor: not-allowed;
+}
+
+/* Pro's deal types in the type list. */
+#dw_type optgroup {
+	color: #1d2327;
+	font-weight: 600;
+}
+
+#dw_type option:disabled {
+	color: #50575e;
+}
+
+.dw-pro-note .dw-pro-badge {
+	margin-left: 4px;
+}
+
+.form-table td p.dw-bogo-reward {
+	margin-top: 18px;
+}
+
+.dw-rule-form-wrap .dw-pro-input {
+	min-width: 280px;
+	max-width: 100%;
+}
+
+.dw-bogo-reward .description {
+	display: block;
+	margin-top: 6px;
+}
+
+/* Pro's own pages: Reports and Import / Export. */
+.dw-pro-page {
+	max-width: 860px;
+}
+
+body[class*="_page_discountwise"] .dw-pro-page > h1 .dw-pro-badge {
+	margin-left: 8px;
+	vertical-align: 4px;
+}
+
+.dw-pro-intro {
+	color: #50575e;
+	font-size: 14px;
+	max-width: 760px;
+	margin: 0 0 18px;
+}
+
+.dw-pro-panel {
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 12px;
+	padding: 4px 22px 20px;
+	margin: 0 0 12px;
+}
+
+.dw-pro-panel h2 {
+	font-size: 15px;
+	margin: 16px 0 6px;
+}
+
+.dw-pro-panel p {
+	color: #50575e;
+	margin: 0 0 14px;
+}
+
+.dw-pro-cta {
+	margin: 22px 0 0;
+}
+
+/* Reports (the same cards Pro shows) */
+.dw-report-cards {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin: 16px 0 24px;
+}
+
+.dw-report-card {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 200px;
+	padding: 16px 20px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.04 );
+}
+
+.dw-report-label {
+	font-size: 12px;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	color: #646970;
+}
+
+.dw-report-value {
+	font-size: 24px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+body[class*="_page_discountwise"] .wrap > .dw-report-table + .description {
+	margin-top: 12px;
+}
+
+.dw-report-value.dw-report-in-pro {
+	font-size: 15px;
+	line-height: 1.9;
+}
+
+.dw-report-in-pro {
+	color: #50575e;
+}
+
+@media screen and (max-width: 782px) {
+	.dw-report-card {
+		flex: 1 1 100%;
+		min-width: 0;
+	}
+}

@@ -466,12 +466,12 @@ class DiscountWise_Admin_Tester {
 	}
 
 	/**
-	 * Human label for a rule type.
+	 * Human label for a rule type. Also used by the Reports screen.
 	 *
 	 * @param string $type Rule type.
 	 * @return string
 	 */
-	private function type_label( $type ) {
+	public static function type_label( $type ) {
 		$map = array(
 			'percentage'     => __( 'Percentage off', 'discountwise' ),
 			'fixed'          => __( 'Fixed amount off', 'discountwise' ),

@@ -142,7 +142,15 @@ class DiscountWise_Admin_Rule_Form {
 								<option value="quantity_tiers" <?php selected( 'quantity_tiers', $type ); ?>><?php esc_html_e( 'Quantity tiers (bulk pricing)', 'discountwise' ); ?></option>
 								<option value="cart_discount" <?php selected( 'cart_discount', $type ); ?>><?php esc_html_e( 'Cart discount (spend over X, get Y)', 'discountwise' ); ?></option>
 								<option value="bogo" <?php selected( 'bogo', $type ); ?>><?php esc_html_e( 'BOGO: buy X get X free (same product)', 'discountwise' ); ?></option>
+								<optgroup label="<?php esc_attr_e( 'In DiscountWise Pro', 'discountwise' ); ?>">
+									<option value="" disabled><?php esc_html_e( 'Free gift (spend over X, get a product free)', 'discountwise' ); ?></option>
+									<option value="" disabled><?php esc_html_e( 'Bundle (buy a set of products together, get a discount)', 'discountwise' ); ?></option>
+								</optgroup>
 							</select>
+							<p class="description dw-pro-note">
+								<?php esc_html_e( 'Free gift and Bundle deals are in DiscountWise Pro.', 'discountwise' ); ?>
+								<?php echo wp_kses_post( DiscountWise_Plugin::pro_badge( 'rule-form-types' ) ); ?>
+							</p>
 						</td>
 					</tr>
 
@@ -173,6 +181,16 @@ class DiscountWise_Admin_Rule_Form {
 								<input type="text" id="dw_cart_label" name="dw_cart_label" class="regular-text"
 									value="<?php echo esc_attr( $cart_label ); ?>"
 									placeholder="<?php esc_attr_e( 'e.g. Loyalty discount', 'discountwise' ); ?>">
+							</p>
+							<p class="description dw-pro-note">
+								<?php
+								printf(
+									/* translators: %s: an example amount of money, e.g. $12.50 */
+									esc_html__( 'Pro shows shoppers in the cart: "Spend %s more to unlock Loyalty discount."', 'discountwise' ),
+									esc_html( wp_strip_all_tags( wc_price( 12.5 ) ) )
+								);
+								?>
+								<?php echo wp_kses_post( DiscountWise_Plugin::pro_badge( 'rule-form-cart' ) ); ?>
 							</p>
 						</td>
 					</tr>
@@ -226,6 +244,14 @@ class DiscountWise_Admin_Rule_Form {
 							<input type="number" id="dw_get_qty" name="dw_get_qty" min="1" step="1" class="small-text" value="<?php echo esc_attr( $get_qty ); ?>">
 							<span><?php esc_html_e( 'of the same product free', 'discountwise' ); ?></span>
 							<p class="description"><?php esc_html_e( 'Repeats automatically: buy 2 get 1 means 4 paid items earn 2 free ones. The free item is added as its own cart line.', 'discountwise' ); ?></p>
+
+							<p class="dw-bogo-reward dw-pro-locked">
+								<label for="dw-pro-get-product"><strong><?php esc_html_e( 'Give a different product free (optional)', 'discountwise' ); ?></strong></label>
+								<?php echo wp_kses_post( DiscountWise_Plugin::pro_badge( 'rule-form-bogo' ) ); ?><br>
+								<input type="text" id="dw-pro-get-product" class="dw-pro-input" value="" disabled
+									placeholder="<?php esc_attr_e( 'Same product the customer bought', 'discountwise' ); ?>">
+								<span class="description"><?php esc_html_e( 'Leave empty to give the same product back. Pick a product for a cross-product deal: buy A, get B free.', 'discountwise' ); ?></span>
+							</p>
 						</td>
 					</tr>
 
@@ -291,6 +317,47 @@ class DiscountWise_Admin_Rule_Form {
 						</td>
 					</tr>
 
+					<?php
+					$this->render_pro_row(
+						'customers',
+						__( 'Limit to customers (optional)', 'discountwise' ),
+						array(
+							'control'     => 'text',
+							'placeholder' => __( 'Search customers by name or email…', 'discountwise' ),
+						),
+						__( 'Give named accounts their own price. Empty = not limited by customer.', 'discountwise' )
+					);
+
+					$this->render_pro_row(
+						'email-domains',
+						__( 'Limit to email domains (optional)', 'discountwise' ),
+						array(
+							'control'     => 'textarea',
+							'placeholder' => 'acme.com, partner.co',
+						),
+						__( 'One or more domains, separated by commas. The logged-in customer must have an email at one of them. Great for company-wide B2B pricing.', 'discountwise' )
+					);
+
+					$this->render_pro_row(
+						'activation-code',
+						__( 'Activation code (optional)', 'discountwise' ),
+						array(
+							'control'     => 'text',
+							'placeholder' => __( 'e.g. SUMMER', 'discountwise' ),
+						),
+						__( 'Leave empty for an always-on rule. If set, the rule turns on only after the shopper opens a link like yourstore.com/?dw_code=CODE, or applies a coupon with the same code. Perfect for flash sales and email campaigns.', 'discountwise' )
+					);
+
+					$this->render_pro_row(
+						'usage-limits',
+						__( 'Usage limits (optional)', 'discountwise' ),
+						array(
+							'control' => 'limits',
+						),
+						__( '0 means unlimited. "Total uses" is the classic "first 100 customers" cap. "Uses per customer" limits repeat use by the same account. Counted when an order is placed.', 'discountwise' )
+					);
+					?>
+
 					<tr>
 						<th scope="row"><label for="dw_date_from"><?php esc_html_e( 'Schedule (optional)', 'discountwise' ); ?></label></th>
 						<td>
@@ -316,6 +383,44 @@ class DiscountWise_Admin_Rule_Form {
 				<?php submit_button( $rule ? __( 'Update Rule', 'discountwise' ) : __( 'Create Rule', 'discountwise' ) ); ?>
 			</form>
 		</div>
+		<?php
+	}
+
+	/**
+	 * One of DiscountWise Pro's rule options, drawn where Pro has it: its label with the Pro
+	 * badge, its control disabled and without a name (so the browser sends nothing for it and
+	 * nothing is saved), and what it does in Pro.
+	 *
+	 * @param string $key         Short id for the row.
+	 * @param string $label       Pro's label for the option.
+	 * @param array  $control     {control: text|textarea|limits, placeholder}.
+	 * @param string $description Pro's help text for the option.
+	 */
+	private function render_pro_row( $key, $label, $control, $description ) {
+		$id = 'dw-pro-' . $key;
+		?>
+		<tr class="dw-pro-row">
+			<th scope="row">
+				<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></label>
+				<?php echo wp_kses_post( DiscountWise_Plugin::pro_badge( 'rule-form-' . $key ) ); ?>
+			</th>
+			<td class="dw-pro-locked">
+				<?php if ( 'textarea' === $control['control'] ) : ?>
+					<textarea id="<?php echo esc_attr( $id ); ?>" class="dw-wide" rows="2" disabled
+						placeholder="<?php echo esc_attr( $control['placeholder'] ); ?>"></textarea>
+				<?php elseif ( 'limits' === $control['control'] ) : ?>
+					<label for="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Total uses', 'discountwise' ); ?></label>
+					<input type="number" id="<?php echo esc_attr( $id ); ?>" class="small-text" value="" placeholder="0" disabled>
+					&nbsp;&nbsp;
+					<label for="<?php echo esc_attr( $id ); ?>-per-customer"><?php esc_html_e( 'Uses per customer', 'discountwise' ); ?></label>
+					<input type="number" id="<?php echo esc_attr( $id ); ?>-per-customer" class="small-text" value="" placeholder="0" disabled>
+				<?php else : ?>
+					<input type="text" id="<?php echo esc_attr( $id ); ?>" class="dw-wide" value="" disabled
+						placeholder="<?php echo esc_attr( $control['placeholder'] ); ?>">
+				<?php endif; ?>
+				<p class="description"><?php echo esc_html( $description ); ?></p>
+			</td>
+		</tr>
 		<?php
 	}
 

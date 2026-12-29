@@ -1,24 +1,51 @@
-# Copyright (C) 2026 DiscountWise
-# This file is distributed under the same license as the DiscountWise package.
+# Copyright (C) 2026 DevTonic Studios
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: DiscountWise\n"
+"Project-Id-Version: DiscountWise - Bulk Discounts, Quantity & Role Based Pricing for WooCommerce 1.0.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/discountwise\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-01 12:50+0000\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.js\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"POT-Creation-Date: 2026-10-27T21:37:49+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: discountwise\n"
 
-#: admin/class-dw-admin-rule-form.php:36, admin/class-dw-admin-rule-form.php:103
+#. Plugin Name of the plugin
+#: discountwise.php
+msgid "DiscountWise - Bulk Discounts, Quantity & Role Based Pricing for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: discountwise.php
+msgid "https://devtonicstudios.com/discountwise"
+msgstr ""
+
+#. Description of the plugin
+#: discountwise.php
+msgid "The fast, B2B-ready discount plugin: percentage and fixed discounts for products, categories or the whole store, with scheduling and zero slowdown on big catalogs."
+msgstr ""
+
+#. Author of the plugin
+#: discountwise.php
+msgid "DevTonic Studios"
+msgstr ""
+
+#. Author URI of the plugin
+#: discountwise.php
+msgid "https://devtonicstudios.com"
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:36
+#: admin/class-dw-admin-rule-form.php:103
 msgid "Edit Discount Rule"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:37, admin/class-dw-admin.php:403
+#: admin/class-dw-admin-rule-form.php:37
+#: admin/class-dw-admin.php:455
 msgid "That rule no longer exists."
 msgstr ""
 
@@ -26,19 +53,23 @@ msgstr ""
 msgid "Guests (not logged in)"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:99, admin/class-dw-admin.php:515
+#: admin/class-dw-admin-rule-form.php:99
+#: admin/class-dw-admin.php:569
 msgid "New price"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:100, admin/class-dw-admin.php:516
+#: admin/class-dw-admin-rule-form.php:100
+#: admin/class-dw-admin.php:570
 msgid "Discount amount"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:100, admin/class-dw-admin.php:514
+#: admin/class-dw-admin-rule-form.php:100
+#: admin/class-dw-admin.php:568
 msgid "Amount"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:103, admin/class-dw-admin.php:76
+#: admin/class-dw-admin-rule-form.php:103
+#: admin/class-dw-admin.php:107
 msgid "Add Discount Rule"
 msgstr ""
 
@@ -54,7 +85,8 @@ msgstr ""
 msgid "Shown to customers only on BOGO free items and cart discount lines."
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:126, admin/class-dw-rules-list-table.php:246
+#: admin/class-dw-admin-rule-form.php:126
+#: admin/class-dw-rules-list-table.php:246
 msgid "Enabled"
 msgstr ""
 
@@ -66,7 +98,9 @@ msgstr ""
 msgid "Discount type"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:139, admin/class-dw-admin-rule-form.php:186, admin/class-dw-admin-tester.php:476
+#: admin/class-dw-admin-rule-form.php:139
+#: admin/class-dw-admin-rule-form.php:204
+#: admin/class-dw-admin-tester.php:476
 msgid "Percentage off"
 msgstr ""
 
@@ -90,232 +124,326 @@ msgstr ""
 msgid "BOGO: buy X get X free (same product)"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:159
+#: admin/class-dw-admin-rule-form.php:145
+msgid "In DiscountWise Pro"
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:146
+msgid "Free gift (spend over X, get a product free)"
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:147
+msgid "Bundle (buy a set of products together, get a discount)"
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:151
+msgid "Free gift and Bundle deals are in DiscountWise Pro."
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:167
 msgid "Cart condition"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:161
+#: admin/class-dw-admin-rule-form.php:169
 msgid "Cart subtotal is at least"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:166
+#: admin/class-dw-admin-rule-form.php:174
 msgid "Discount as"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:168
+#: admin/class-dw-admin-rule-form.php:176
 msgid "Fixed amount"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:169
+#: admin/class-dw-admin-rule-form.php:177
 msgid "Percentage of subtotal"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:172
+#: admin/class-dw-admin-rule-form.php:180
 msgid "Line label in cart (optional)"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:175
+#: admin/class-dw-admin-rule-form.php:183
 msgid "e.g. Loyalty discount"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:181, admin/class-dw-admin-tester.php:479
+#. translators: %s: an example amount of money, e.g. $12.50
+#: admin/class-dw-admin-rule-form.php:189
+#, php-format
+msgid "Pro shows shoppers in the cart: \"Spend %s more to unlock Loyalty discount.\""
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:199
+#: admin/class-dw-admin-tester.php:479
 msgid "Quantity tiers"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:184
+#: admin/class-dw-admin-rule-form.php:202
 msgid "Tier discounts are"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:187
+#: admin/class-dw-admin-rule-form.php:205
 msgid "Fixed amount off per unit"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:193
+#: admin/class-dw-admin-rule-form.php:211
 msgid "From qty"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:194
+#: admin/class-dw-admin-rule-form.php:212
 msgid "To qty (empty = no limit)"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:195, admin/class-dw-rules-list-table.php:38, includes/class-dw-cart.php:235
+#: admin/class-dw-admin-rule-form.php:213
+#: admin/class-dw-rules-list-table.php:38
+#: includes/class-dw-cart.php:235
 msgid "Discount"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:210
+#: admin/class-dw-admin-rule-form.php:228
 msgid "Remove tier"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:215
+#: admin/class-dw-admin-rule-form.php:233
 msgid "Add tier"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:216
+#: admin/class-dw-admin-rule-form.php:234
 msgid "Example: buy 3 to 7, get 10. Buy 8 or more, get 20. Applies to the cart line quantity."
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:221
+#: admin/class-dw-admin-rule-form.php:239
 msgid "BOGO quantities"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:223
+#: admin/class-dw-admin-rule-form.php:241
 msgid "Buy"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:225
+#: admin/class-dw-admin-rule-form.php:243
 msgid "get"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:227
+#: admin/class-dw-admin-rule-form.php:245
 msgid "of the same product free"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:228
+#: admin/class-dw-admin-rule-form.php:246
 msgid "Repeats automatically: buy 2 get 1 means 4 paid items earn 2 free ones. The free item is added as its own cart line."
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:233, admin/class-dw-rules-list-table.php:39
+#: admin/class-dw-admin-rule-form.php:249
+msgid "Give a different product free (optional)"
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:252
+msgid "Same product the customer bought"
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:253
+msgid "Leave empty to give the same product back. Pick a product for a cross-product deal: buy A, get B free."
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:259
+#: admin/class-dw-rules-list-table.php:39
 msgid "Applies to"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:236, admin/class-dw-admin.php:323, admin/class-dw-rules-list-table.php:215
+#: admin/class-dw-admin-rule-form.php:262
+#: admin/class-dw-admin.php:375
+#: admin/class-dw-rules-list-table.php:215
 msgid "Whole store"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:237
+#: admin/class-dw-admin-rule-form.php:263
 msgid "Specific products"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:238
+#: admin/class-dw-admin-rule-form.php:264
 msgid "Product categories"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:244
+#: admin/class-dw-admin-rule-form.php:270
 msgid "Products"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:248
+#: admin/class-dw-admin-rule-form.php:274
 msgid "Search for products…"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:265, admin/class-dw-admin.php:321, admin/class-dw-rules-list-table.php:212
+#: admin/class-dw-admin-rule-form.php:291
+#: admin/class-dw-admin.php:373
+#: admin/class-dw-rules-list-table.php:212
 msgid "Categories"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:276
+#: admin/class-dw-admin-rule-form.php:302
 msgid "Hold Ctrl (Cmd on Mac) to select several."
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:281
+#: admin/class-dw-admin-rule-form.php:307
 msgid "Limit to roles (optional)"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:290
+#: admin/class-dw-admin-rule-form.php:316
 msgid "Empty = everyone. Pick \"Wholesale\" for B2B pricing, or \"Guests\" for visitor-only offers."
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:295
+#: admin/class-dw-admin-rule-form.php:323
+msgid "Limit to customers (optional)"
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:326
+msgid "Search customers by name or email…"
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:328
+msgid "Give named accounts their own price. Empty = not limited by customer."
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:333
+msgid "Limit to email domains (optional)"
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:338
+msgid "One or more domains, separated by commas. The logged-in customer must have an email at one of them. Great for company-wide B2B pricing."
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:343
+msgid "Activation code (optional)"
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:346
+msgid "e.g. SUMMER"
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:348
+msgid "Leave empty for an always-on rule. If set, the rule turns on only after the shopper opens a link like yourstore.com/?dw_code=CODE, or applies a coupon with the same code. Perfect for flash sales and email campaigns."
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:353
+msgid "Usage limits (optional)"
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:357
+msgid "0 means unlimited. \"Total uses\" is the classic \"first 100 customers\" cap. \"Uses per customer\" limits repeat use by the same account. Counted when an order is placed."
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:362
 msgid "Schedule (optional)"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:297
+#: admin/class-dw-admin-rule-form.php:364
 msgid "From"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:300
+#: admin/class-dw-admin-rule-form.php:367
 msgid "Until"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:302
+#: admin/class-dw-admin-rule-form.php:369
 msgid "Times use your site timezone. Leave empty for always active."
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:307, admin/class-dw-admin-tester.php:249, admin/class-dw-rules-list-table.php:36
+#: admin/class-dw-admin-rule-form.php:374
+#: admin/class-dw-admin-tester.php:249
+#: admin/class-dw-rules-list-table.php:36
 msgid "Priority"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:311
+#: admin/class-dw-admin-rule-form.php:378
 msgid "Lower runs first. Easier: drag rows on the Rules screen."
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:316
+#: admin/class-dw-admin-rule-form.php:383
 msgid "Update Rule"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:316
+#: admin/class-dw-admin-rule-form.php:383
 msgid "Create Rule"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:329, admin/class-dw-admin.php:394
-msgid "You are not allowed to manage discount rules."
-msgstr ""
-
-#: admin/class-dw-admin-rule-form.php:337
-msgid "Untitled rule"
-msgstr ""
-
-#: admin/class-dw-admin-rule-form.php:364
-msgid "The end date was before the start date, so it was removed."
-msgstr ""
-
-#: admin/class-dw-admin-rule-form.php:379
-msgid "No valid quantity tiers were entered, so this rule will not apply yet."
-msgstr ""
-
-#. translators: %s: rule title
-#: admin/class-dw-admin-rule-form.php:418
-msgid "\"%s\" saved."
-msgstr ""
-
-#: admin/class-dw-admin-rule-form.php:422
-msgid "The amount is zero, so this rule will not change any price yet."
-msgstr ""
-
-#: admin/class-dw-admin-rule-form.php:425
-msgid "This rule targets specific products but none are selected, so it will not apply yet."
-msgstr ""
-
-#: admin/class-dw-admin-rule-form.php:428
-msgid "This rule targets categories but none are selected, so it will not apply yet."
+#: admin/class-dw-admin-rule-form.php:412
+msgid "Total uses"
 msgstr ""
 
 #: admin/class-dw-admin-rule-form.php:415
-msgid "The rule could not be saved. Please try again."
+msgid "Uses per customer"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:482
-msgid "Storewide sale"
+#: admin/class-dw-admin-rule-form.php:434
+#: admin/class-dw-admin.php:446
+msgid "You are not allowed to manage discount rules."
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:442
+msgid "Untitled rule"
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:469
+msgid "The end date was before the start date, so it was removed."
 msgstr ""
 
 #: admin/class-dw-admin-rule-form.php:484
+msgid "No valid quantity tiers were entered, so this rule will not apply yet."
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:520
+msgid "The rule could not be saved. Please try again."
+msgstr ""
+
+#. translators: %s: rule title
+#: admin/class-dw-admin-rule-form.php:523
+#, php-format
+msgid "\"%s\" saved."
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:527
+msgid "The amount is zero, so this rule will not change any price yet."
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:530
+msgid "This rule targets specific products but none are selected, so it will not apply yet."
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:533
+msgid "This rule targets categories but none are selected, so it will not apply yet."
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:587
+msgid "Storewide sale"
+msgstr ""
+
+#: admin/class-dw-admin-rule-form.php:589
 msgid "Prefilled from the Storewide Sale template. Set your percentage and save."
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:491
+#: admin/class-dw-admin-rule-form.php:596
 msgid "Bulk discount"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:493
+#: admin/class-dw-admin-rule-form.php:598
 msgid "Prefilled from the Bulk Discount template. Adjust the tiers (and target, if needed) and save."
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:512
+#: admin/class-dw-admin-rule-form.php:617
 msgid "Wholesale pricing"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:515
+#: admin/class-dw-admin-rule-form.php:620
 msgid "Prefilled from the Wholesale Role Price template for your \"wholesale\" role. Set the discount and save."
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:516
+#: admin/class-dw-admin-rule-form.php:621
 msgid "Prefilled from the Wholesale Role Price template. Tip: create a customer role (e.g. Wholesale), then pick it under \"Limit to roles\"."
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:524
+#: admin/class-dw-admin-rule-form.php:629
 msgid "Category sale"
 msgstr ""
 
-#: admin/class-dw-admin-rule-form.php:526
+#: admin/class-dw-admin-rule-form.php:631
 msgid "Prefilled from the Category Sale template. Choose your categories and save."
 msgstr ""
 
@@ -351,7 +479,8 @@ msgstr ""
 msgid "A percentage off everything inside one or more product categories."
 msgstr ""
 
-#: admin/class-dw-admin-templates.php:60, admin/class-dw-admin.php:85
+#: admin/class-dw-admin-templates.php:60
+#: admin/class-dw-admin.php:116
 msgid "Discount Templates"
 msgstr ""
 
@@ -367,7 +496,9 @@ msgstr ""
 msgid "Guest (not logged in)"
 msgstr ""
 
-#: admin/class-dw-admin-tester.php:58, admin/class-dw-admin.php:94, admin/class-dw-admin.php:95
+#: admin/class-dw-admin-tester.php:58
+#: admin/class-dw-admin.php:125
+#: admin/class-dw-admin.php:126
 msgid "Why this price?"
 msgstr ""
 
@@ -387,7 +518,8 @@ msgstr ""
 msgid "Customer role"
 msgstr ""
 
-#: admin/class-dw-admin-tester.php:94, templates/quantity-table.php:26
+#: admin/class-dw-admin-tester.php:94
+#: templates/quantity-table.php:28
 msgid "Quantity"
 msgstr ""
 
@@ -415,17 +547,20 @@ msgstr ""
 msgid "only the single biggest discount applies"
 msgstr ""
 
-#: admin/class-dw-admin-tester.php:207, admin/class-dw-admin-tester.php:337
+#: admin/class-dw-admin-tester.php:207
+#: admin/class-dw-admin-tester.php:337
 msgid "Final price"
 msgstr ""
 
 #. translators: 1: product name, 2: role name, 3: quantity
 #: admin/class-dw-admin-tester.php:220
+#, php-format
 msgid "For %1$s, as %2$s, buying %3$d."
 msgstr ""
 
 #. translators: %s: stacking mode description
 #: admin/class-dw-admin-tester.php:232
+#, php-format
 msgid "Stacking mode: %s."
 msgstr ""
 
@@ -433,20 +568,26 @@ msgstr ""
 msgid "Price rules"
 msgstr ""
 
-#: admin/class-dw-admin-tester.php:250, admin/class-dw-admin-tester.php:278, admin/class-dw-rules-list-table.php:37
+#: admin/class-dw-admin-tester.php:244
+msgid "No price rules exist yet."
+msgstr ""
+
+#: admin/class-dw-admin-tester.php:250
+#: admin/class-dw-admin-tester.php:278
+#: admin/class-dw-admin-tools.php:84
+#: admin/class-dw-rules-list-table.php:37
 msgid "Rule"
 msgstr ""
 
-#: admin/class-dw-admin-tester.php:251, admin/class-dw-admin-tester.php:279
+#: admin/class-dw-admin-tester.php:251
+#: admin/class-dw-admin-tester.php:279
+#: admin/class-dw-admin-tools.php:85
 msgid "Type"
 msgstr ""
 
-#: admin/class-dw-admin-tester.php:252, admin/class-dw-admin-tester.php:281
+#: admin/class-dw-admin-tester.php:252
+#: admin/class-dw-admin-tester.php:281
 msgid "Result"
-msgstr ""
-
-#: admin/class-dw-admin-tester.php:244
-msgid "No price rules exist yet."
 msgstr ""
 
 #: admin/class-dw-admin-tester.php:273
@@ -473,37 +614,44 @@ msgstr ""
 msgid "No rules changed the price."
 msgstr ""
 
-#: admin/class-dw-admin-tester.php:363, admin/class-dw-admin-tester.php:431
-msgid "Did not match"
+#: admin/class-dw-admin-tester.php:354
+msgid "Applied"
 msgstr ""
 
 #: admin/class-dw-admin-tester.php:358
 msgid "Matched, not applied"
 msgstr ""
 
+#. translators: %s: stacking mode description
 #: admin/class-dw-admin-tester.php:360
+#, php-format
 msgid "Skipped because %s."
 msgstr ""
 
-#: admin/class-dw-admin-tester.php:354
-msgid "Applied"
+#: admin/class-dw-admin-tester.php:363
+#: admin/class-dw-admin-tester.php:431
+msgid "Did not match"
 msgstr ""
 
 #. translators: 1: cart subtotal threshold, 2: discount value
 #: admin/class-dw-admin-tester.php:393
+#, php-format
 msgid "When subtotal ≥ %1$s: %2$s off"
 msgstr ""
 
-#: admin/class-dw-admin-tester.php:397, admin/class-dw-admin-tester.php:480
+#: admin/class-dw-admin-tester.php:397
+#: admin/class-dw-admin-tester.php:480
 msgid "Cart discount"
 msgstr ""
 
 #. translators: 1: buy quantity, 2: free quantity
 #: admin/class-dw-admin-tester.php:409
+#, php-format
 msgid "Buy %1$d, get %2$d free"
 msgstr ""
 
-#: admin/class-dw-admin-tester.php:413, admin/class-dw-admin-tester.php:481
+#: admin/class-dw-admin-tester.php:413
+#: admin/class-dw-admin-tester.php:481
 msgid "BOGO"
 msgstr ""
 
@@ -547,186 +695,311 @@ msgstr ""
 msgid "Set exact price"
 msgstr ""
 
-#: admin/class-dw-admin.php:56, admin/class-dw-admin.php:57
+#: admin/class-dw-admin-tools.php:32
+#: admin/class-dw-admin.php:147
+#: admin/class-dw-admin.php:148
+msgid "Import / Export"
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:33
+msgid "In DiscountWise Pro, this page saves your discounts to a file, as a backup or to load them on another shop."
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:36
+msgid "Export rules"
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:37
+msgid "Download all your discount rules as a JSON file. Keep it as a backup, or import it on another site."
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:38
+msgid "Export rules (JSON)"
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:42
+msgid "Import rules"
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:43
+msgid "Upload a DiscountWise export file. Imported rules are added switched OFF, so nothing changes your prices until you enable them."
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:44
+msgid "Choose a file and import"
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:48
+#: admin/class-dw-admin-tools.php:108
+msgid "See DiscountWise Pro"
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:66
+#: admin/class-dw-admin.php:138
+#: admin/class-dw-admin.php:139
+msgid "Reports"
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:67
+msgid "In DiscountWise Pro, this page counts every order that used one of your discounts: what customers saved, how many orders had a discount, and how often each discount ran. Pro starts counting on the day it is switched on."
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:71
+msgid "Customer savings"
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:72
+#: admin/class-dw-admin-tools.php:76
+#: admin/class-dw-admin-tools.php:98
+msgid "Counted in Pro"
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:75
+msgid "Orders with a discount"
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:80
+msgid "Rule usage"
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:86
+msgid "Times used"
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:87
+msgid "Total limit"
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:92
+msgid "No rules yet."
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:99
+msgid "No limit"
+msgstr ""
+
+#: admin/class-dw-admin-tools.php:105
+msgid "Usage is counted when an order is placed. Savings are what customers saved through DiscountWise rules."
+msgstr ""
+
+#: admin/class-dw-admin.php:69
+#: includes/class-dw-plugin.php:125
+msgid "Settings"
+msgstr ""
+
+#: admin/class-dw-admin.php:76
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: admin/class-dw-admin.php:87
+#: admin/class-dw-admin.php:88
 msgid "DiscountWise"
 msgstr ""
 
-#: admin/class-dw-admin.php:67
+#: admin/class-dw-admin.php:98
 msgid "Discount Rules"
 msgstr ""
 
-#: admin/class-dw-admin.php:68
+#: admin/class-dw-admin.php:99
 msgid "Rules"
 msgstr ""
 
-#: admin/class-dw-admin.php:77
+#: admin/class-dw-admin.php:108
 msgid "Add New"
 msgstr ""
 
-#: admin/class-dw-admin.php:86
+#: admin/class-dw-admin.php:117
 msgid "Templates"
 msgstr ""
 
-#: admin/class-dw-admin.php:115
+#: admin/class-dw-admin.php:134
+#: includes/class-dw-plugin.php:310
+msgid "Pro"
+msgstr ""
+
+#: admin/class-dw-admin.php:168
 msgid "Discounts"
 msgstr ""
 
-#: admin/class-dw-admin.php:117, admin/class-dw-admin.php:201
+#: admin/class-dw-admin.php:170
+#: admin/class-dw-admin.php:253
 msgid "Add discount"
 msgstr ""
 
 #. translators: %s: settings page URL
-#: admin/class-dw-admin.php:129
+#: admin/class-dw-admin.php:182
+#, php-format
 msgid "Use the switch to turn a discount on or off. Drag to reorder. <a href=\"%s\">Settings</a> control how several discounts combine."
 msgstr ""
 
-#: admin/class-dw-admin.php:163, admin/class-dw-rules-list-table.php:75
+#: admin/class-dw-admin.php:215
+#: admin/class-dw-rules-list-table.php:75
 msgid "Drag to reorder"
 msgstr ""
 
-#: admin/class-dw-admin.php:176
+#: admin/class-dw-admin.php:228
 msgid "Turn discount on or off"
 msgstr ""
 
-#: admin/class-dw-admin.php:179, admin/class-dw-rules-list-table.php:96
+#: admin/class-dw-admin.php:231
+#: admin/class-dw-rules-list-table.php:96
 msgid "Edit"
 msgstr ""
 
-#: admin/class-dw-admin.php:181
+#: admin/class-dw-admin.php:233
 msgid "More options"
 msgstr ""
 
-#: admin/class-dw-admin.php:183, admin/class-dw-rules-list-table.php:99
+#: admin/class-dw-admin.php:235
+#: admin/class-dw-rules-list-table.php:99
 msgid "Duplicate"
 msgstr ""
 
-#: admin/class-dw-admin.php:184, admin/class-dw-rules-list-table.php:100
+#: admin/class-dw-admin.php:236
+#: admin/class-dw-rules-list-table.php:100
 msgid "Delete"
 msgstr ""
 
-#: admin/class-dw-admin.php:199
+#: admin/class-dw-admin.php:251
 msgid "No discounts yet"
 msgstr ""
 
-#: admin/class-dw-admin.php:200
+#: admin/class-dw-admin.php:252
 msgid "Create your first discount, or start from a ready-made template."
 msgstr ""
 
-#: admin/class-dw-admin.php:202
+#: admin/class-dw-admin.php:254
 msgid "Browse templates"
 msgstr ""
 
 #. translators: %s: percentage
-#: admin/class-dw-admin.php:242
+#: admin/class-dw-admin.php:294
+#, php-format
 msgid "%s%% off the price."
 msgstr ""
 
 #. translators: %s: money amount
-#: admin/class-dw-admin.php:246
+#: admin/class-dw-admin.php:298
+#, php-format
 msgid "%s off each item."
 msgstr ""
 
 #. translators: %s: money amount
-#: admin/class-dw-admin.php:250
+#: admin/class-dw-admin.php:302
+#, php-format
 msgid "Sets the price to %s."
 msgstr ""
 
-#: admin/class-dw-admin.php:253
+#: admin/class-dw-admin.php:305
 msgid "Buy more, pay less."
 msgstr ""
 
 #. translators: 1: cart subtotal threshold, 2: discount value
-#: admin/class-dw-admin.php:261
+#: admin/class-dw-admin.php:313
+#, php-format
 msgid "Spend %1$s, take %2$s off the cart."
 msgstr ""
 
 #. translators: 1: buy quantity, 2: free quantity
-#: admin/class-dw-admin.php:266
+#: admin/class-dw-admin.php:318
+#, php-format
 msgid "Buy %1$d, get %2$d of the same product free."
 msgstr ""
 
 #. translators: 1: from quantity, 2: to quantity
-#: admin/class-dw-admin.php:289
+#: admin/class-dw-admin.php:341
+#, php-format
 msgid "%1$d to %2$d"
 msgstr ""
 
 #. translators: %d: minimum quantity
-#: admin/class-dw-admin.php:291, public/class-dw-display.php:256
+#: admin/class-dw-admin.php:343
+#: public/class-dw-display.php:273
+#: public/class-dw-display.php:318
+#, php-format
 msgid "%d+"
 msgstr ""
 
 #. translators: 1: quantity range, 2: discount value
-#: admin/class-dw-admin.php:296
+#: admin/class-dw-admin.php:348
+#, php-format
 msgid "%1$s save %2$s"
 msgstr ""
 
+#: admin/class-dw-admin.php:365
+#: admin/class-dw-rules-list-table.php:192
+msgid "Cart"
+msgstr ""
+
 #. translators: %d: number of products
-#: admin/class-dw-admin.php:319, admin/class-dw-rules-list-table.php:200
+#: admin/class-dw-admin.php:371
+#: admin/class-dw-rules-list-table.php:200
+#, php-format
 msgid "%d product"
 msgid_plural "%d products"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-dw-admin.php:313, admin/class-dw-rules-list-table.php:192
-msgid "Cart"
-msgstr ""
-
-#: admin/class-dw-admin.php:333
+#: admin/class-dw-admin.php:385
 msgid "Guests"
 msgstr ""
 
-#: admin/class-dw-admin.php:342
+#: admin/class-dw-admin.php:394
 msgid "Scheduled"
 msgstr ""
 
-#: admin/class-dw-admin.php:371, admin/class-dw-admin.php:450
+#: admin/class-dw-admin.php:423
+#: admin/class-dw-admin.php:502
 msgid "Not allowed."
 msgstr ""
 
-#: admin/class-dw-admin.php:376
+#: admin/class-dw-admin.php:428
 msgid "That discount no longer exists."
 msgstr ""
 
 #. translators: %s: rule title
-#: admin/class-dw-admin.php:415
+#: admin/class-dw-admin.php:467
+#, php-format
 msgid "\"%s\" enabled."
 msgstr ""
 
 #. translators: %s: rule title
-#: admin/class-dw-admin.php:417
+#: admin/class-dw-admin.php:469
+#, php-format
 msgid "\"%s\" disabled."
 msgstr ""
 
-#: admin/class-dw-admin.php:426
-msgid "Could not duplicate the rule."
-msgstr ""
-
-#: admin/class-dw-admin.php:424
+#: admin/class-dw-admin.php:476
 msgid "Rule duplicated. The copy starts disabled so nothing double-applies."
 msgstr ""
 
+#: admin/class-dw-admin.php:478
+msgid "Could not duplicate the rule."
+msgstr ""
+
 #. translators: %s: rule title
-#: admin/class-dw-admin.php:433
+#: admin/class-dw-admin.php:485
+#, php-format
 msgid "\"%s\" deleted."
 msgstr ""
 
-#: admin/class-dw-admin.php:437
+#: admin/class-dw-admin.php:489
 msgid "Unknown action."
 msgstr ""
 
-#: admin/class-dw-admin.php:457
+#: admin/class-dw-admin.php:509
 msgid "Nothing to save."
 msgstr ""
 
-#: admin/class-dw-admin.php:510
+#: admin/class-dw-admin.php:564
 msgid "Delete this discount? This cannot be undone."
 msgstr ""
 
-#: admin/class-dw-admin.php:511
+#: admin/class-dw-admin.php:565
 msgid "Could not save the new order. Please reload and try again."
 msgstr ""
 
-#: admin/class-dw-admin.php:512
+#: admin/class-dw-admin.php:566
 msgid "Could not update the discount. Please reload and try again."
 msgstr ""
 
@@ -755,17 +1028,24 @@ msgid "Enable"
 msgstr ""
 
 #. translators: %s: percentage value
+#. translators: %s: percentage taken off each item
 #: admin/class-dw-rules-list-table.php:117
+#: public/class-dw-display.php:278
+#, php-format
 msgid "%s%% off"
 msgstr ""
 
 #. translators: %s: formatted price
+#. translators: %s: amount taken off each item
 #: admin/class-dw-rules-list-table.php:121
+#: public/class-dw-display.php:280
+#, php-format
 msgid "%s off"
 msgstr ""
 
 #. translators: %s: formatted price
 #: admin/class-dw-rules-list-table.php:125
+#, php-format
 msgid "Set price: %s"
 msgstr ""
 
@@ -775,16 +1055,19 @@ msgstr ""
 
 #. translators: 1: cart subtotal threshold, 2: discount value
 #: admin/class-dw-rules-list-table.php:149
+#, php-format
 msgid "Spend %1$s → %2$s off"
 msgstr ""
 
 #. translators: 1: paid quantity, 2: free quantity
 #: admin/class-dw-rules-list-table.php:159
+#, php-format
 msgid "Buy %1$d get %2$d free"
 msgstr ""
 
 #. translators: %s: comma-separated role list
 #: admin/class-dw-rules-list-table.php:179
+#, php-format
 msgid "Roles: %s"
 msgstr ""
 
@@ -794,21 +1077,84 @@ msgstr ""
 
 #. translators: 1: start date, 2: end date
 #: admin/class-dw-rules-list-table.php:231
+#, php-format
 msgid "%1$s to %2$s"
 msgstr ""
 
 #. translators: %s: start date
 #: admin/class-dw-rules-list-table.php:235
+#, php-format
 msgid "From %s"
 msgstr ""
 
 #. translators: %s: end date
 #: admin/class-dw-rules-list-table.php:238
+#, php-format
 msgid "Until %s"
 msgstr ""
 
 #: admin/class-dw-rules-list-table.php:248
 msgid "Disabled"
+msgstr ""
+
+#: core/src/Admin_UI.php:92
+msgid "PriceWise: Measurement Price Calculator"
+msgstr ""
+
+#: core/src/Admin_UI.php:93
+msgid "Customers type a size or quantity and your formula sets the price live, per m², per cm, or per unit."
+msgstr ""
+
+#: core/src/Admin_UI.php:98
+msgid "DiscountWise: Bulk Discounts & Role Based Pricing"
+msgstr ""
+
+#: core/src/Admin_UI.php:99
+msgid "Every discount type stores expect, plus role-based pricing free, with zero slowdown on big catalogs."
+msgstr ""
+
+#: core/src/Admin_UI.php:132
+msgid "More from DevTonic Studios"
+msgstr ""
+
+#: core/src/Admin_UI.php:133
+msgid "Plugins that do one job well. No bloat, no popups on your checkout."
+msgstr ""
+
+#: core/src/Admin_UI.php:140
+msgid "Learn more"
+msgstr ""
+
+#. translators: 1: plugin name, 2: required PHP version, 3: current PHP version
+#: core/src/Compat.php:85
+#, php-format
+msgid "%1$s requires PHP %2$s or higher. This site runs PHP %3$s."
+msgstr ""
+
+#. translators: 1: plugin name, 2: required WordPress version, 3: current WordPress version
+#: core/src/Compat.php:97
+#, php-format
+msgid "%1$s requires WordPress %2$s or higher. This site runs WordPress %3$s."
+msgstr ""
+
+#. translators: %s: plugin name
+#: core/src/Compat.php:109
+#, php-format
+msgid "%s requires WooCommerce to be installed and active."
+msgstr ""
+
+#. translators: 1: plugin name, 2: required WooCommerce version, 3: current WooCommerce version
+#: core/src/Compat.php:115
+#, php-format
+msgid "%1$s requires WooCommerce %2$s or higher. This site runs WooCommerce %3$s."
+msgstr ""
+
+#: core/src/Settings_Page.php:210
+msgid "You are not allowed to change these settings."
+msgstr ""
+
+#: core/src/Settings_Page.php:297
+msgid "Settings saved."
 msgstr ""
 
 #: includes/class-dw-cart.php:270
@@ -819,181 +1165,181 @@ msgstr ""
 msgid "Free item"
 msgstr ""
 
-#: includes/class-dw-plugin.php:121
+#: includes/class-dw-plugin.php:124
 msgid "DiscountWise Settings"
 msgstr ""
 
-#: includes/class-dw-plugin.php:122
-msgid "Settings"
-msgstr ""
-
-#: includes/class-dw-plugin.php:129
+#: includes/class-dw-plugin.php:132
 msgid "General"
 msgstr ""
 
-#: includes/class-dw-plugin.php:136
+#: includes/class-dw-plugin.php:139
 msgid "When several rules match the same product"
 msgstr ""
 
-#: includes/class-dw-plugin.php:139
+#: includes/class-dw-plugin.php:142
 msgid "Apply all rules (stacked, in priority order)"
 msgstr ""
 
-#: includes/class-dw-plugin.php:140
+#: includes/class-dw-plugin.php:143
 msgid "Apply only the first matching rule (by priority)"
 msgstr ""
 
-#: includes/class-dw-plugin.php:141
+#: includes/class-dw-plugin.php:144
 msgid "Apply only the biggest single discount"
 msgstr ""
 
-#: includes/class-dw-plugin.php:143
+#: includes/class-dw-plugin.php:146
 msgid "Rule priority is set by dragging rows on the Rules screen."
 msgstr ""
 
-#: includes/class-dw-plugin.php:152
+#: includes/class-dw-plugin.php:155
 msgid "Remove data on uninstall"
 msgstr ""
 
-#: includes/class-dw-plugin.php:154
+#: includes/class-dw-plugin.php:157
 msgid "Delete all rules and settings when the plugin is deleted. Leave off to keep your rules for a reinstall."
 msgstr ""
 
-#: includes/class-dw-plugin.php:158
+#: includes/class-dw-plugin.php:161
 msgid "Display"
 msgstr ""
 
-#: includes/class-dw-plugin.php:165
+#: includes/class-dw-plugin.php:168
 msgid "Strikeout pricing"
 msgstr ""
 
-#: includes/class-dw-plugin.php:167
+#: includes/class-dw-plugin.php:170
 msgid "Cross out the original price next to the discounted one (product pages and cart)."
 msgstr ""
 
-#: includes/class-dw-plugin.php:176
+#: includes/class-dw-plugin.php:179
 msgid "Sale badge on discounted products"
 msgstr ""
 
-#: includes/class-dw-plugin.php:179
+#: includes/class-dw-plugin.php:182
 msgid "Theme default badge (Sale!)"
 msgstr ""
 
-#: includes/class-dw-plugin.php:180
+#: includes/class-dw-plugin.php:183
 msgid "Show percentage saved (e.g. -15%)"
 msgstr ""
 
-#: includes/class-dw-plugin.php:181
+#: includes/class-dw-plugin.php:184
 msgid "No badge for rule discounts"
 msgstr ""
 
-#: includes/class-dw-plugin.php:183
+#: includes/class-dw-plugin.php:186
 msgid "Products with their own WooCommerce sale price always keep their badge."
 msgstr ""
 
-#: includes/class-dw-plugin.php:192
+#: includes/class-dw-plugin.php:195
 msgid "\"You saved\" total"
 msgstr ""
 
-#: includes/class-dw-plugin.php:194
+#: includes/class-dw-plugin.php:197
 msgid "Show the total savings as a row in the classic cart and checkout totals."
 msgstr ""
 
-#: includes/class-dw-plugin.php:203
+#: includes/class-dw-plugin.php:206
 msgid "Quantity discount table"
 msgstr ""
 
-#: includes/class-dw-plugin.php:205
+#: includes/class-dw-plugin.php:208
 msgid "Show the bulk-pricing table on product pages that have a quantity-tier rule. Template overridable at {theme}/discountwise/quantity-table.php."
 msgstr ""
 
+#: includes/class-dw-plugin.php:230
+msgid "Catalog mode"
+msgstr ""
+
+#: includes/class-dw-plugin.php:239
+msgid "Hide prices from"
+msgstr ""
+
+#: includes/class-dw-plugin.php:242
+msgid "Nobody (prices always shown)"
+msgstr ""
+
+#: includes/class-dw-plugin.php:243
+#: includes/class-dw-plugin.php:273
+msgid "Guests (visitors who are not logged in)"
+msgstr ""
+
+#: includes/class-dw-plugin.php:245
+msgid "Show a message instead of the price. Ideal for \"log in to see pricing\" B2B catalogs."
+msgstr ""
+
+#: includes/class-dw-plugin.php:256
+msgid "Message shown instead of the price"
+msgstr ""
+
+#: includes/class-dw-plugin.php:257
+msgid "Log in to see prices"
+msgstr ""
+
+#: includes/class-dw-plugin.php:258
+msgid "Used when a price is hidden. Leave empty to use the default."
+msgstr ""
+
+#: includes/class-dw-plugin.php:269
+msgid "Hide the Add to cart button from"
+msgstr ""
+
+#: includes/class-dw-plugin.php:272
+msgid "Nobody (anyone can buy)"
+msgstr ""
+
+#: includes/class-dw-plugin.php:275
+msgid "Turns the store into a browse-only catalog for those visitors until they log in."
+msgstr ""
+
+#: includes/class-dw-plugin.php:309
+msgid "In DiscountWise Pro. Opens the Pro page."
+msgstr ""
+
 #. translators: %s: original rule title
-#: includes/class-dw-rules-repository.php:196
+#: includes/class-dw-rules-repository.php:200
+#, php-format
 msgid "%s (copy)"
 msgstr ""
 
 #. translators: %d: percentage saved
-#: public/class-dw-display.php:108
+#: public/class-dw-display.php:131
+#, php-format
 msgid "-%d%%"
 msgstr ""
 
-#: public/class-dw-display.php:140
+#: public/class-dw-display.php:163
 msgid "Free"
 msgstr ""
 
-#: public/class-dw-display.php:170, public/class-dw-display.php:171
+#: public/class-dw-display.php:193
+#: public/class-dw-display.php:194
 msgid "You saved"
 msgstr ""
 
 #. translators: 1: minimum quantity, 2: maximum quantity
-#: public/class-dw-display.php:258
+#: public/class-dw-display.php:275
+#: public/class-dw-display.php:320
+#, php-format
 msgid "%1$d-%2$d"
 msgstr ""
 
+#: public/class-dw-display.php:290
+msgid "Off each item"
+msgstr ""
+
 #. translators: %d: percentage saved
-#: public/class-dw-display.php:262
+#: public/class-dw-display.php:324
+#, php-format
 msgid "Save %d%%"
 msgstr ""
 
-#: templates/quantity-table.php:22
+#: templates/quantity-table.php:24
 msgid "Buy more, pay less"
 msgstr ""
 
-#: templates/quantity-table.php:27
+#: templates/quantity-table.php:29
 msgid "Price per item"
-msgstr ""
-
-#: core/src/Admin_UI.php:93
-msgid "PriceWise: Measurement Price Calculator"
-msgstr ""
-
-#: core/src/Admin_UI.php:94
-msgid "Customers type a size or quantity and your formula sets the price live, per m², per cm, or per unit."
-msgstr ""
-
-#: core/src/Admin_UI.php:99
-msgid "DiscountWise: Bulk Discounts & Role Based Pricing"
-msgstr ""
-
-#: core/src/Admin_UI.php:100
-msgid "Every discount type stores expect, plus role-based pricing free, with zero slowdown on big catalogs."
-msgstr ""
-
-#: core/src/Admin_UI.php:134
-msgid "More from DevTonic Studios"
-msgstr ""
-
-#: core/src/Admin_UI.php:135
-msgid "Plugins that do one job well. No bloat, no popups on your checkout."
-msgstr ""
-
-#: core/src/Admin_UI.php:142
-msgid "Learn more"
-msgstr ""
-
-#. translators: 1: plugin name, 2: required PHP version, 3: current PHP version
-#: core/src/Compat.php:85
-msgid "%1$s requires PHP %2$s or higher. This site runs PHP %3$s."
-msgstr ""
-
-#. translators: 1: plugin name, 2: required WordPress version, 3: current WordPress version
-#: core/src/Compat.php:97
-msgid "%1$s requires WordPress %2$s or higher. This site runs WordPress %3$s."
-msgstr ""
-
-#. translators: 1: plugin name, 2: required WooCommerce version, 3: current WooCommerce version
-#: core/src/Compat.php:115
-msgid "%1$s requires WooCommerce %2$s or higher. This site runs WooCommerce %3$s."
-msgstr ""
-
-#: core/src/Compat.php:109
-msgid "%s requires WooCommerce to be installed and active."
-msgstr ""
-
-#: core/src/Settings_Page.php:203
-msgid "You are not allowed to change these settings."
-msgstr ""
-
-#: core/src/Settings_Page.php:291
-msgid "Settings saved."
 msgstr ""

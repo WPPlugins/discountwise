@@ -4,7 +4,7 @@ Tags: bulk discount, quantity discount, role based pricing, discount rules, wooc
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,7 +49,20 @@ DiscountWise does discounts. There is no email capture, no marketing automation,
 
 = The Pro version =
 
-Everything above is free and stays free. [DiscountWise Pro](https://devtonicstudios.com/discountwise/) adds cross-product Buy X Get Y, free gift products, customer-specific pricing, role pricing tables, rules based on what a customer has bought before, and cart messages. If the free rules cover your shop, you do not need it.
+Everything above is free and stays free. [DiscountWise Pro](https://devtonicstudios.com/discountwise/) adds the deals a bigger promotion needs, in the same screens:
+
+* Buy one product, get a different product free
+* A free gift that goes into the cart once it reaches an amount you set
+* Bundle deals: money off when a set of products is bought together
+* A "Spend $12.50 more to unlock..." line in the cart, naming the deal the shopper is close to
+* A price for one named customer, or for a whole company by email domain
+* Deals that switch on from a link (yourstore.com/?dw_code=SUMMER) or a coupon code, for email and social campaigns
+* Usage limits: the first 100 customers, or once per customer
+* Hide prices and the Add to cart button from guests, with your own "Log in to see prices" message
+* Reports: what customers saved, orders with a discount, and how often each discount ran
+* Export your discounts to a file and import them on another shop
+
+Each Pro feature is shown inside the free plugin too, marked Pro, right where Pro has it. Your discounts and settings carry over when you switch.
 
 = A note from the developer =
 
@@ -98,14 +111,19 @@ If your theme uses standard WooCommerce template hooks, yes. It is tested with S
 
 == Screenshots ==
 
-1. The discounts list. Every rule is a card with a plain-English summary and an on/off switch. Drag to reorder priority.
-2. Adding a rule. Pick the type, the amount, and where it applies. The form changes to match the type you choose.
-3. Quantity tiers on the product page. Shoppers see the price for each quantity band before they add to cart.
-4. A discounted product on the shop page. Old price struck out, new price shown, with a sale badge.
-5. The "Why this price?" tester. Enter a product, a role, and a quantity, and see which rules matched and the math step by step.
-6. The cart with a subtotal discount applied and a "You saved" total.
+1. Quantity tiers on the product page. Shoppers see the price for each quantity band before they add to cart.
+2. Role-based pricing on the shop page, as a guest, a customer, and a wholesale buyer see it. Old price struck out, new price shown, with a sale badge.
+3. The cart with a quantity price, a free item, and a subtotal discount applied, plus a "You saved" total.
+4. Adding a discount from a template: a storewide sale, a bulk discount, a wholesale price, or a category sale. Adjust it and save, or build your own rule in the full form.
+5. The discounts list. Every rule is a card with a plain-English summary and an on/off switch. Drag to reorder priority.
+6. The "Why this price?" tester. Enter a product, a role, and a quantity, and see which rules matched and the math step by step.
 
 == Changelog ==
+
+= 1.0.2 - 2026-10-28 =
+* New: every DiscountWise Pro feature is shown inside the free plugin, marked Pro, where Pro has it: the Free gift and Bundle deal types, a different free product for buy X get Y, the customer, email domain, activation code and usage limit options on the rule form, the Catalog mode settings, and the Reports and Import / Export pages. They only show what Pro adds. Nothing in them is saved, and every free feature works as before.
+* New: Settings and Upgrade to Pro links on the Plugins screen.
+* Fix: on a phone, the rule form ran past the edge of the screen, and long choices in the settings lists were cut off.
 
 = 1.0.1 - 2026-09-27 =
 * Fix: with PriceWise running, a rule set a made-to-order item back to the product's own price in the basket, so a sign the calculator priced at $740 was charged $166.50. DiscountWise now keeps the calculated price.
@@ -127,6 +145,9 @@ If your theme uses standard WooCommerce template hooks, yes. It is tested with S
 * HPOS and block cart support. No external calls.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Shows what DiscountWise Pro adds, marked Pro, where Pro has it. Your rules, settings and prices are untouched.
 
 = 1.0.1 =
 Discounts now work on PriceWise calculated prices, and the basket keeps the calculated price. Your rules and settings are untouched.
