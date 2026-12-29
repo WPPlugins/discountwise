@@ -133,6 +133,13 @@
 			applyType();
 		}
 
+		/* ---- Quantity tiers: a discount or a price per unit ---- */
+		$( '#dw_tier_type' ).on( 'change', function () {
+			var isPrice = $( this ).val() === 'price';
+			$( '.dw-tier-off' ).toggle( ! isPrice );
+			$( '.dw-tier-price' ).toggle( isPrice );
+		} );
+
 		/* ---- Quantity tier repeater ---- */
 		$( '#dw-add-tier' ).on( 'click', function () {
 			var $tbody = $( '#dw-tiers-table tbody' ),

@@ -147,8 +147,15 @@ class DiscountWise_Cart {
 		}
 
 		// Whatever is left no longer corresponds to an earned freebie.
-		foreach ( $existing as $item_key ) {
-			$cart->remove_cart_item( $item_key );
+		$added_up = remove_action( 'woocommerce_cart_item_removed', array( $cart, 'calculate_totals' ), 20 ); // See add_free_line().
+		try {
+			foreach ( $existing as $item_key ) {
+				$cart->remove_cart_item( $item_key );
+			}
+		} finally {
+			if ( $added_up ) {
+				add_action( 'woocommerce_cart_item_removed', array( $cart, 'calculate_totals' ), 20, 0 );
+			}
 		}
 	}
 
@@ -294,6 +301,10 @@ class DiscountWise_Cart {
 	 * Add one free line, without leaking WooCommerce error notices when the
 	 * product cannot be added (out of stock etc.).
 	 *
+	 * WooCommerce adds the cart up after every change. We are inside such a run
+	 * already, so that one is left out: a plugin that prices its lines only the
+	 * first time ("if did_action() > 1, stop") would miss its turn.
+	 *
 	 * @param WC_Cart $cart Cart instance.
 	 * @param array   $spec Line spec (product_id, variation_id, variation, qty, rule_id).
 	 */
@@ -305,13 +316,21 @@ class DiscountWise_Cart {
 
 		$notices_before = function_exists( 'wc_get_notices' ) && WC()->session ? wc_get_notices() : null;
 
-		$added = $cart->add_to_cart(
-			$spec['product_id'],
-			$spec['qty'],
-			$spec['variation_id'],
-			$spec['variation'],
-			array( self::FLAG => array( 'rule_id' => $spec['rule_id'] ) )
-		);
+		$added    = false;
+		$added_up = remove_action( 'woocommerce_add_to_cart', array( $cart, 'calculate_totals' ), 20 );
+		try {
+			$added = $cart->add_to_cart(
+				$spec['product_id'],
+				$spec['qty'],
+				$spec['variation_id'],
+				$spec['variation'],
+				array( self::FLAG => array( 'rule_id' => $spec['rule_id'] ) )
+			);
+		} finally {
+			if ( $added_up ) {
+				add_action( 'woocommerce_add_to_cart', array( $cart, 'calculate_totals' ), 20, 0 );
+			}
+		}
 
 		// add_to_cart() queues an error notice on failure; an auto-added
 		// freebie must never surface one to the customer.

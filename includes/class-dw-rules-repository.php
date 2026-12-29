@@ -469,12 +469,15 @@ class DiscountWise_Rules_Repository {
 				break;
 
 			case 'quantity_tiers':
-				$tier_type = isset( $config['tier_type'] ) && 'fixed' === $config['tier_type'] ? 'fixed' : 'percentage';
-				$tiers     = array();
+				$tier_type = $this->whitelist( isset( $config['tier_type'] ) ? $config['tier_type'] : '', array( 'percentage', 'fixed', 'price' ), 'percentage' );
+				// A set price ("$9 each") has a key of its own: a DiscountWise from
+				// before set prices reads only "amount", and must not take 9% off.
+				$number = 'price' === $tier_type ? 'price' : 'amount';
+				$tiers  = array();
 				foreach ( (array) ( isset( $config['tiers'] ) ? $config['tiers'] : array() ) as $tier ) {
 					$min = isset( $tier['min'] ) ? max( 1, (int) $tier['min'] ) : 0;
 					$max = isset( $tier['max'] ) && '' !== $tier['max'] && null !== $tier['max'] ? max( $min, (int) $tier['max'] ) : null;
-					$amt = isset( $tier['amount'] ) ? max( 0.0, (float) $tier['amount'] ) : 0.0;
+					$amt = isset( $tier[ $number ] ) ? max( 0.0, (float) $tier[ $number ] ) : 0.0;
 					if ( 'percentage' === $tier_type ) {
 						$amt = min( 100.0, $amt );
 					}
@@ -484,7 +487,8 @@ class DiscountWise_Rules_Repository {
 					$tiers[] = array(
 						'min'    => $min,
 						'max'    => $max,
-						'amount' => $amt,
+						'amount' => 'amount' === $number ? $amt : 0.0,
+						'price'  => 'price' === $number ? $amt : null,
 					);
 				}
 				if ( empty( $tiers ) ) {

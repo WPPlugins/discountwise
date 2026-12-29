@@ -236,7 +236,7 @@ class DiscountWise_Rule_Engine {
 	 *
 	 * @param array $rule    Compiled quantity_tiers rule.
 	 * @param array $context Evaluation context.
-	 * @return array|null {min, max, amount}
+	 * @return array|null {min, max, amount, price} (price: only when the rule sets one per quantity).
 	 */
 	public static function tier_for_quantity( array $rule, array $context ) {
 		$quantity = isset( $context['quantity'] ) ? max( 1, (int) $context['quantity'] ) : 1;
@@ -249,6 +249,17 @@ class DiscountWise_Rule_Engine {
 		}
 
 		return null;
+	}
+
+	/**
+	 * Whether a compiled rule sets the price of a product (a set price, or a
+	 * set price per quantity) rather than taking something off it.
+	 *
+	 * @param array $rule Compiled rule.
+	 * @return bool
+	 */
+	public static function sets_price( array $rule ) {
+		return 'fixed_price' === $rule['type'] || ( 'quantity_tiers' === $rule['type'] && 'price' === $rule['tier_type'] );
 	}
 
 	/**
@@ -281,6 +292,11 @@ class DiscountWise_Rule_Engine {
 				if ( null === $tier ) {
 					return $price;
 				}
+				if ( 'price' === $rule['tier_type'] ) {
+					// Buying more never makes a piece dearer: a set price above
+					// the running one (say, during a sale) does nothing.
+					return min( $price, (float) $tier['price'] );
+				}
 				if ( 'percentage' === $rule['tier_type'] ) {
 					return max( 0.0, $price - ( $price * ( $tier['amount'] / 100 ) ) );
 				}
@@ -298,11 +314,12 @@ class DiscountWise_Rule_Engine {
 	 */
 	private function applied_entry( array $rule, $off ) {
 		return array(
-			'id'     => $rule['id'],
-			'title'  => $rule['title'],
-			'type'   => $rule['type'],
-			'amount' => $rule['amount'],
-			'off'    => $off,
+			'id'         => $rule['id'],
+			'title'      => $rule['title'],
+			'type'       => $rule['type'],
+			'amount'     => $rule['amount'],
+			'off'        => $off,
+			'sets_price' => self::sets_price( $rule ),
 		);
 	}
 }

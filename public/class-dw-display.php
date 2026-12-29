@@ -251,11 +251,6 @@ class DiscountWise_Display {
 			return;
 		}
 
-		$rule = $this->matching_tier_rule( $product );
-		if ( null === $rule ) {
-			return;
-		}
-
 		/**
 		 * Whether a calculator (PriceWise) works this product's price out, so
 		 * the table shows what comes off each item rather than a unit price
@@ -264,7 +259,14 @@ class DiscountWise_Display {
 		 * @param bool       $calculated Default false.
 		 * @param WC_Product $product    The product.
 		 */
-		if ( apply_filters( 'discountwise_price_is_calculated', false, $product ) ) {
+		$calculated = (bool) apply_filters( 'discountwise_price_is_calculated', false, $product );
+
+		$rule = $this->matching_tier_rule( $product, $calculated );
+		if ( null === $rule ) {
+			return;
+		}
+
+		if ( $calculated ) {
 			$rows = array();
 			foreach ( $rule['tiers'] as $tier ) {
 				$rows[] = array(
@@ -347,14 +349,18 @@ class DiscountWise_Display {
 	 * matched with the SHARED matcher, using each rule's lowest tier as the
 	 * quantity so the tier condition itself passes.
 	 *
-	 * @param WC_Product $product Product object.
+	 * @param WC_Product $product    Product object.
+	 * @param bool       $calculated Whether a calculator works its price out: set prices per quantity do not count then.
 	 * @return array|null Compiled rule.
 	 */
-	private function matching_tier_rule( $product ) {
+	private function matching_tier_rule( $product, $calculated = false ) {
 		$blob = $this->plugin->repository->compiled_ruleset();
 
 		foreach ( $blob['rules'] as $rule ) {
 			if ( 'quantity_tiers' !== $rule['type'] || empty( $rule['tiers'] ) ) {
+				continue;
+			}
+			if ( $calculated && DiscountWise_Rule_Engine::sets_price( $rule ) ) {
 				continue;
 			}
 

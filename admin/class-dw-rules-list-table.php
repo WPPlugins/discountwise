@@ -125,15 +125,20 @@ class DiscountWise_Rules_List_Table extends WP_List_Table {
 				return sprintf( esc_html__( 'Set price: %s', 'discountwise' ), wp_kses_post( wc_price( $amount ) ) );
 
 			case 'quantity_tiers':
-				$tier_type = isset( $config['tier_type'] ) && 'fixed' === $config['tier_type'] ? 'fixed' : 'percentage';
+				$tier_type = isset( $config['tier_type'] ) ? $config['tier_type'] : 'percentage';
 				$parts     = array();
 				foreach ( (array) ( isset( $config['tiers'] ) ? $config['tiers'] : array() ) as $tier ) {
 					$range = isset( $tier['max'] ) && '' !== $tier['max'] && null !== $tier['max']
 						? $tier['min'] . '-' . $tier['max']
 						: $tier['min'] . '+';
-					$value = 'percentage' === $tier_type
-						? $tier['amount'] . '%'
-						: wp_strip_all_tags( wc_price( $tier['amount'] ) );
+					if ( 'price' === $tier_type ) {
+						/* translators: %s: price of one piece */
+						$value = sprintf( __( '%s each', 'discountwise' ), wp_strip_all_tags( wc_price( $tier['price'] ) ) );
+					} else {
+						$value = 'fixed' === $tier_type
+							? wp_strip_all_tags( wc_price( $tier['amount'] ) )
+							: $tier['amount'] . '%';
+					}
 					$parts[] = $range . ': ' . $value;
 				}
 				return esc_html( $parts ? implode( ', ', $parts ) : __( 'No tiers', 'discountwise' ) );

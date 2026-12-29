@@ -70,7 +70,40 @@ if ( ! class_exists( Compat::class ) ) :
 		}
 
 		/**
-		 * Check the minimums from the core config ('requires' key).
+		 * Which minimums from the core config ('requires' key) are not met. It
+		 * makes no words, so it may run on plugins_loaded, before WordPress is
+		 * ready to translate them.
+		 *
+		 * @return string[] Any of 'php', 'wp', 'wc_missing', 'wc'; empty array means all good.
+		 */
+		private function unmet_requirements() {
+			$requires = (array) $this->core->config( 'requires', array() );
+			$unmet    = array();
+
+			if ( ! empty( $requires['php'] ) && version_compare( PHP_VERSION, $requires['php'], '<' ) ) {
+				$unmet[] = 'php';
+			}
+
+			if ( ! empty( $requires['wp'] ) ) {
+				global $wp_version;
+				if ( version_compare( $wp_version, $requires['wp'], '<' ) ) {
+					$unmet[] = 'wp';
+				}
+			}
+
+			if ( ! empty( $requires['wc'] ) ) {
+				if ( ! $this->is_woocommerce_active() ) {
+					$unmet[] = 'wc_missing';
+				} elseif ( ! $this->wc_version_at_least( $requires['wc'] ) ) {
+					$unmet[] = 'wc';
+				}
+			}
+
+			return $unmet;
+		}
+
+		/**
+		 * The unmet minimums as sentences. Only call this on init or later.
 		 *
 		 * @return string[] Translated error messages; empty array means all good.
 		 */
@@ -79,44 +112,45 @@ if ( ! class_exists( Compat::class ) ) :
 			$name     = $this->core->name();
 			$errors   = array();
 
-			if ( ! empty( $requires['php'] ) && version_compare( PHP_VERSION, $requires['php'], '<' ) ) {
-				$errors[] = sprintf(
-					/* translators: 1: plugin name, 2: required PHP version, 3: current PHP version */
-					__( '%1$s requires PHP %2$s or higher. This site runs PHP %3$s.', 'discountwise' ),
-					$name,
-					$requires['php'],
-					PHP_VERSION
-				);
-			}
+			foreach ( $this->unmet_requirements() as $what ) {
+				switch ( $what ) {
+					case 'php':
+						$errors[] = sprintf(
+							/* translators: 1: plugin name, 2: required PHP version, 3: current PHP version */
+							__( '%1$s requires PHP %2$s or higher. This site runs PHP %3$s.', 'discountwise' ),
+							$name,
+							$requires['php'],
+							PHP_VERSION
+						);
+						break;
 
-			if ( ! empty( $requires['wp'] ) ) {
-				global $wp_version;
-				if ( version_compare( $wp_version, $requires['wp'], '<' ) ) {
-					$errors[] = sprintf(
-						/* translators: 1: plugin name, 2: required WordPress version, 3: current WordPress version */
-						__( '%1$s requires WordPress %2$s or higher. This site runs WordPress %3$s.', 'discountwise' ),
-						$name,
-						$requires['wp'],
-						$wp_version
-					);
-				}
-			}
+					case 'wp':
+						$errors[] = sprintf(
+							/* translators: 1: plugin name, 2: required WordPress version, 3: current WordPress version */
+							__( '%1$s requires WordPress %2$s or higher. This site runs WordPress %3$s.', 'discountwise' ),
+							$name,
+							$requires['wp'],
+							$GLOBALS['wp_version']
+						);
+						break;
 
-			if ( ! empty( $requires['wc'] ) ) {
-				if ( ! $this->is_woocommerce_active() ) {
-					$errors[] = sprintf(
-						/* translators: %s: plugin name */
-						__( '%s requires WooCommerce to be installed and active.', 'discountwise' ),
-						$name
-					);
-				} elseif ( ! $this->wc_version_at_least( $requires['wc'] ) ) {
-					$errors[] = sprintf(
-						/* translators: 1: plugin name, 2: required WooCommerce version, 3: current WooCommerce version */
-						__( '%1$s requires WooCommerce %2$s or higher. This site runs WooCommerce %3$s.', 'discountwise' ),
-						$name,
-						$requires['wc'],
-						defined( 'WC_VERSION' ) ? WC_VERSION : '?'
-					);
+					case 'wc_missing':
+						$errors[] = sprintf(
+							/* translators: %s: plugin name */
+							__( '%s requires WooCommerce to be installed and active.', 'discountwise' ),
+							$name
+						);
+						break;
+
+					case 'wc':
+						$errors[] = sprintf(
+							/* translators: 1: plugin name, 2: required WooCommerce version, 3: current WooCommerce version */
+							__( '%1$s requires WooCommerce %2$s or higher. This site runs WooCommerce %3$s.', 'discountwise' ),
+							$name,
+							$requires['wc'],
+							defined( 'WC_VERSION' ) ? WC_VERSION : '?'
+						);
+						break;
 				}
 			}
 
@@ -134,26 +168,25 @@ if ( ! class_exists( Compat::class ) ) :
 		 * @return bool
 		 */
 		public function requirements_met() {
-			$errors = $this->requirement_errors();
-			return empty( $errors );
+			$unmet = $this->unmet_requirements();
+			return empty( $unmet );
 		}
 
 		/**
-		 * Print the requirement errors as an admin error notice.
+		 * Print the requirement errors as an admin error notice. Their words are
+		 * made when the notice is printed.
 		 */
 		public function show_requirement_notices() {
-			$errors = $this->requirement_errors();
-
-			if ( empty( $errors ) || ! is_admin() ) {
+			if ( ! is_admin() || $this->requirements_met() ) {
 				return;
 			}
 
 			add_action(
 				'admin_notices',
-				function () use ( $errors ) {
+				function () {
 					echo '<div class="notice notice-error"><p><strong>'
 						. esc_html( $this->core->name() ) . '</strong></p>';
-					foreach ( $errors as $error ) {
+					foreach ( $this->requirement_errors() as $error ) {
 						echo '<p>' . esc_html( $error ) . '</p>';
 					}
 					echo '</div>';

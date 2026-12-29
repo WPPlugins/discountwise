@@ -30,7 +30,7 @@ class DiscountWise_Admin_Tools {
 		?>
 		<div class="wrap dw-tools-wrap dw-pro-page">
 			<h1><?php esc_html_e( 'Import / Export', 'discountwise' ); ?> <?php echo wp_kses_post( DiscountWise_Plugin::pro_badge( 'tools' ) ); ?></h1>
-			<p class="dw-pro-intro"><?php esc_html_e( 'In DiscountWise Pro, this page saves your discounts to a file, as a backup or to load them on another shop.', 'discountwise' ); ?></p>
+			<p class="dw-pro-intro"><?php esc_html_e( 'In DiscountWise Pro, this page saves your discounts to a file, as a backup or to load them on another shop, and brings your rules over from Discount Rules for WooCommerce.', 'discountwise' ); ?></p>
 
 			<div class="dw-pro-panel dw-pro-locked">
 				<h2><?php esc_html_e( 'Export rules', 'discountwise' ); ?></h2>
@@ -44,11 +44,70 @@ class DiscountWise_Admin_Tools {
 				<button type="button" class="button" disabled><?php esc_html_e( 'Choose a file and import', 'discountwise' ); ?></button>
 			</div>
 
+			<?php $this->render_migrate_panel(); ?>
+
 			<p class="dw-pro-cta">
 				<a class="button button-primary" href="<?php echo esc_url( DiscountWise_Plugin::pro_url( 'tools' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See DiscountWise Pro', 'discountwise' ); ?></a>
 			</p>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Pro's "Migrate from another plugin" box: Pro brings the rules of Discount Rules for
+	 * WooCommerce (Flycart) over. Shown locked, like the rest of this page. When Discount Rules
+	 * is on this shop, the box says how many rules it has; that count is all that is read, and
+	 * nothing in Discount Rules is changed.
+	 */
+	private function render_migrate_panel() {
+		$found = $this->discount_rules_count();
+		?>
+		<div class="dw-pro-panel dw-pro-locked dw-pro-migrate">
+			<h2><?php esc_html_e( 'Migrate from another plugin', 'discountwise' ); ?></h2>
+			<?php if ( $found > 0 ) : ?>
+				<p class="dw-pro-found">
+					<?php
+					printf(
+						/* translators: %d: how many rules Discount Rules for WooCommerce has on this shop */
+						esc_html( _n( 'Discount Rules for WooCommerce is on this shop, with %d rule.', 'Discount Rules for WooCommerce is on this shop, with %d rules.', $found, 'discountwise' ) ),
+						(int) $found
+					);
+					?>
+				</p>
+			<?php endif; ?>
+			<p><?php esc_html_e( 'In DiscountWise Pro, one click brings your rules over from Discount Rules for WooCommerce (Flycart). Every rule DiscountWise can do comes over switched off, so you check it before it changes a price, and the others are listed with the reason. Discount Rules itself is not changed.', 'discountwise' ); ?></p>
+			<p class="dw-pro-source">
+				<span class="dw-pro-source-label"><?php esc_html_e( 'Source plugin', 'discountwise' ); ?></span>
+				<span class="dw-pro-source-value"><?php esc_html_e( 'Discount Rules for WooCommerce (Flycart)', 'discountwise' ); ?></span>
+			</p>
+			<p class="dw-pro-actions">
+				<button type="button" class="button" disabled><?php esc_html_e( 'Import from this plugin', 'discountwise' ); ?></button>
+				<a class="dw-pro-more" href="<?php echo esc_url( DiscountWise_Plugin::pro_url( 'tools-migrate' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'How Pro brings your rules over', 'discountwise' ); ?></a>
+			</p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * How many rules Discount Rules for WooCommerce 2.x keeps on this shop (not those in its
+	 * trash), or -1 when it has never been here (no {prefix}wdr_rules table). Only read on this
+	 * screen.
+	 *
+	 * @return int
+	 */
+	private function discount_rules_count() {
+		global $wpdb;
+
+		$table = $wpdb->prefix . 'wdr_rules';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a schema check on this one screen; the value is prepared.
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) !== $table ) {
+			return -1;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from prefix + literal; no user input.
+		$count = $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE deleted = 0" );
+
+		return null === $count ? -1 : (int) $count;
 	}
 
 	/**

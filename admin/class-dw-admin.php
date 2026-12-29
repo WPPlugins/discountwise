@@ -325,13 +325,14 @@ class DiscountWise_Admin {
 	}
 
 	/**
-	 * Compact quantity-tier phrase, e.g. "3 to 9 save 10%, 10+ save 20%".
+	 * Compact quantity-tier phrase, e.g. "3 to 9 save 10%, 10+ save 20%" or
+	 * "3 to 9 at $10.00 each, 10+ at $9.00 each".
 	 *
 	 * @param array $config Rule config.
 	 * @return string
 	 */
 	private function tiers_text( $config ) {
-		$tier_type = ( isset( $config['tier_type'] ) && 'fixed' === $config['tier_type'] ) ? 'fixed' : 'percentage';
+		$tier_type = isset( $config['tier_type'] ) ? $config['tier_type'] : 'percentage';
 		$parts     = array();
 
 		foreach ( (array) ( isset( $config['tiers'] ) ? $config['tiers'] : array() ) as $tier ) {
@@ -341,9 +342,14 @@ class DiscountWise_Admin {
 				? sprintf( __( '%1$d to %2$d', 'discountwise' ), (int) $tier['min'], (int) $tier['max'] )
 				/* translators: %d: minimum quantity */
 				: sprintf( __( '%d+', 'discountwise' ), (int) $tier['min'] );
-			$value   = 'percentage' === $tier_type
-				? $this->format_number( $tier['amount'] ) . '%'
-				: wp_strip_all_tags( wc_price( $tier['amount'] ) );
+			if ( 'price' === $tier_type ) {
+				/* translators: 1: quantity range, 2: price of one piece */
+				$parts[] = sprintf( __( '%1$s at %2$s each', 'discountwise' ), $range, wp_strip_all_tags( wc_price( $tier['price'] ) ) );
+				continue;
+			}
+			$value   = 'fixed' === $tier_type
+				? wp_strip_all_tags( wc_price( $tier['amount'] ) )
+				: $this->format_number( $tier['amount'] ) . '%';
 			/* translators: 1: quantity range, 2: discount value */
 			$parts[] = sprintf( __( '%1$s save %2$s', 'discountwise' ), $range, $value );
 		}
@@ -370,7 +376,7 @@ class DiscountWise_Admin {
 				/* translators: %d: number of products */
 				$chips[] = sprintf( _n( '%d product', '%d products', $count, 'discountwise' ), $count );
 			} elseif ( 'categories' === $scope ) {
-				$chips[] = __( 'Categories', 'discountwise' );
+				$chips[] = $this->category_names( $config );
 			} else {
 				$chips[] = __( 'Whole store', 'discountwise' );
 			}
@@ -399,6 +405,37 @@ class DiscountWise_Admin {
 			$html .= '<span class="dw-chip">' . esc_html( $chip ) . '</span>';
 		}
 		return $html;
+	}
+
+	/**
+	 * The categories a rule is for, by name, e.g. "Candles, Mugs". Of a long list the
+	 * first three are named and the rest are counted, so the card stays short.
+	 *
+	 * @param array $config Rule config.
+	 * @return string "Categories" when none of them exists anymore.
+	 */
+	private function category_names( $config ) {
+		$ids   = isset( $config['category_ids'] ) ? array_map( 'intval', (array) $config['category_ids'] ) : array();
+		$names = array();
+		foreach ( $ids as $term_id ) {
+			$term = get_term( $term_id, 'product_cat' );
+			if ( $term && ! is_wp_error( $term ) ) {
+				$names[] = $term->name;
+			}
+		}
+
+		if ( empty( $names ) ) {
+			return __( 'Categories', 'discountwise' );
+		}
+
+		$first = implode( ', ', array_slice( $names, 0, 3 ) );
+		$rest  = count( $names ) - 3;
+		if ( $rest < 1 ) {
+			return $first;
+		}
+
+		/* translators: 1: the first three category names, 2: how many more categories */
+		return sprintf( _n( '%1$s and %2$d more', '%1$s and %2$d more', $rest, 'discountwise' ), $first, $rest );
 	}
 
 	/**

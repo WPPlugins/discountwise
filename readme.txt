@@ -2,9 +2,9 @@
 Contributors: hamzaafridi05, devtonicstudios
 Tags: bulk discount, quantity discount, role based pricing, discount rules, woocommerce
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,7 @@ Everything above is free and stays free. [DiscountWise Pro](https://devtonicstud
 * Hide prices and the Add to cart button from guests, with your own "Log in to see prices" message
 * Reports: what customers saved, orders with a discount, and how often each discount ran
 * Export your discounts to a file and import them on another shop
+* Bring your rules over from Discount Rules for WooCommerce (Flycart) in one click: every rule DiscountWise can do comes over switched off for you to check, and the others are listed with the reason
 
 Each Pro feature is shown inside the free plugin too, marked Pro, right where Pro has it. Your discounts and settings carry over when you switch.
 
@@ -105,6 +106,10 @@ No. There are no external API calls and no tracking. Everything runs on your own
 
 The free version does buy X and get X of the same product free. Cross-product Buy X Get Y and free gift products are in [DiscountWise Pro](https://devtonicstudios.com/discountwise/).
 
+= I use Discount Rules for WooCommerce. Can I move to DiscountWise? =
+
+Yes. DiscountWise does the same everyday discounts: percentage, amount and set-price discounts, quantity tiers, cart subtotal discounts, buy X get X, role prices and dates. In the free plugin you set each rule up again by hand. [DiscountWise Pro](https://devtonicstudios.com/discountwise/) brings your rules over in one click: every rule DiscountWise can do comes over switched off, so you can check it before it changes a price, and the others are listed with the reason. Then switch Discount Rules off, so a customer never gets two discounts.
+
 = Will it work with my theme? =
 
 If your theme uses standard WooCommerce template hooks, yes. It is tested with Storefront and Twenty Twenty-Five. The product-page quantity table needs the standard WooCommerce product summary hook, which most themes fire.
@@ -119,6 +124,18 @@ If your theme uses standard WooCommerce template hooks, yes. It is tested with S
 6. The "Why this price?" tester. Enter a product, a role, and a quantity, and see which rules matched and the math step by step.
 
 == Changelog ==
+
+= 1.0.3 - 2026-12-29 =
+* New: the Import / Export page shows DiscountWise Pro's "Migrate from another plugin" box, marked Pro. Pro brings your rules over from Discount Rules for WooCommerce (Flycart), switched off for you to check, and lists the others with the reason. When Discount Rules is on your shop, the box says how many rules it has. That count is all DiscountWise reads, and nothing in Discount Rules is changed.
+* Fix: what another plugin adds to a price in the cart stays in it: engraving, gift wrap, product options, a configurator. A discount used to set the item back to its own price, so a $22 mug with a $15 engraving and 10% off was charged $19.80. The discount now comes off the whole $37, which makes $33.30.
+* Fix: a quantity tier that starts at 1 and ends, for example "1 to 2 pieces, 10% off", now ends there, as the quantity table says. In the cart, larger orders got that discount too.
+* New: a quantity tier can set the price per unit, for example "10 or more for $9 each", next to a percentage or an amount off per unit. The quantity table on the product page and the cart show it.
+* Fix: every drop-down list in DiscountWise's own screens shows its arrow again and is as tall as the boxes beside it.
+* Fix: the card of a category discount names the category, for example "Candles". It only said "Categories".
+* Fix: on a phone the discount cards give their words the whole width. The switch and the buttons sit under them.
+* Fix: the plus sign on the Add discount button sits in line with its words.
+* Fix: on PHP 8.5, or with WordPress's debug mode on, DiscountWise no longer writes notices to the log.
+* Tested up to WordPress 7.2 and WooCommerce 11.4.
 
 = 1.0.2 - 2026-10-28 =
 * New: every DiscountWise Pro feature is shown inside the free plugin, marked Pro, where Pro has it: the Free gift and Bundle deal types, a different free product for buy X get Y, the customer, email domain, activation code and usage limit options on the rule form, the Catalog mode settings, and the Reports and Import / Export pages. They only show what Pro adds. Nothing in them is saved, and every free feature works as before.
@@ -145,6 +162,9 @@ If your theme uses standard WooCommerce template hooks, yes. It is tested with S
 * HPOS and block cart support. No external calls.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+What another plugin adds to a cart price (engraving, options) stays when a discount applies. A quantity tier can set a price per unit, and one that ends ("1 to 2 pieces") no longer reaches larger orders. Small repairs of DiscountWise's screens. Your rules and settings are untouched.
 
 = 1.0.2 =
 Shows what DiscountWise Pro adds, marked Pro, where Pro has it. Your rules, settings and prices are untouched.

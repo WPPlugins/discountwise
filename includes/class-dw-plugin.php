@@ -93,7 +93,12 @@ final class DiscountWise_Plugin {
 		$this->display = new DiscountWise_Display( $this );
 		$this->display->register();
 
-		$this->register_settings_page();
+		// On init, not here: its words may only be translated once WordPress is ready to.
+		if ( did_action( 'init' ) ) {
+			$this->register_settings_page();
+		} else {
+			add_action( 'init', array( $this, 'register_settings_page' ) );
+		}
 
 		// Schema guard runs on EVERY request, not just admin: a plugin dropped
 		// in via git/deploy (no activation hook) would otherwise have no rules
@@ -117,8 +122,9 @@ final class DiscountWise_Plugin {
 	/**
 	 * Settings via the DevTonic Core tabbed settings wrapper, as a submenu
 	 * of the DiscountWise menu (the menu itself is added by DiscountWise_Admin).
+	 * Runs on init.
 	 */
-	private function register_settings_page() {
+	public function register_settings_page() {
 		$this->settings_page = $this->core->settings_page(
 			array(
 				'page_title'  => __( 'DiscountWise Settings', 'discountwise' ),

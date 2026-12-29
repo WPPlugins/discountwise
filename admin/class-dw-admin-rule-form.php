@@ -54,7 +54,8 @@ class DiscountWise_Admin_Rule_Form {
 		$category_ids  = isset( $config['category_ids'] ) ? array_map( 'intval', (array) $config['category_ids'] ) : array();
 		$rule_roles    = isset( $config['roles'] ) ? array_map( 'sanitize_key', (array) $config['roles'] ) : array();
 		$tiers         = isset( $config['tiers'] ) ? (array) $config['tiers'] : array();
-		$tier_type     = isset( $config['tier_type'] ) && 'fixed' === $config['tier_type'] ? 'fixed' : 'percentage';
+		$tier_type     = $this->tier_type( isset( $config['tier_type'] ) ? $config['tier_type'] : '' );
+		$tier_number   = 'price' === $tier_type ? 'price' : 'amount'; // Its key in a tier, see parse_tiers().
 		$threshold     = isset( $config['threshold'] ) ? (float) $config['threshold'] : '';
 		$discount_type = isset( $config['discount_type'] ) && 'percentage' === $config['discount_type'] ? 'percentage' : 'fixed';
 		$cart_label    = isset( $config['label'] ) ? (string) $config['label'] : '';
@@ -203,6 +204,7 @@ class DiscountWise_Admin_Rule_Form {
 								<select id="dw_tier_type" name="dw_tier_type">
 									<option value="percentage" <?php selected( 'percentage', $tier_type ); ?>><?php esc_html_e( 'Percentage off', 'discountwise' ); ?></option>
 									<option value="fixed" <?php selected( 'fixed', $tier_type ); ?>><?php esc_html_e( 'Fixed amount off per unit', 'discountwise' ); ?></option>
+									<option value="price" <?php selected( 'price', $tier_type ); ?>><?php esc_html_e( 'Fixed price per unit', 'discountwise' ); ?></option>
 								</select>
 							</p>
 							<table class="dw-tiers-table" id="dw-tiers-table">
@@ -210,7 +212,10 @@ class DiscountWise_Admin_Rule_Form {
 									<tr>
 										<th><?php esc_html_e( 'From qty', 'discountwise' ); ?></th>
 										<th><?php esc_html_e( 'To qty (empty = no limit)', 'discountwise' ); ?></th>
-										<th><?php esc_html_e( 'Discount', 'discountwise' ); ?></th>
+										<th>
+											<span class="dw-tier-off"<?php echo 'price' === $tier_type ? ' style="display:none;"' : ''; ?>><?php esc_html_e( 'Discount', 'discountwise' ); ?></span>
+											<span class="dw-tier-price"<?php echo 'price' === $tier_type ? '' : ' style="display:none;"'; ?>><?php esc_html_e( 'Price per unit', 'discountwise' ); ?></span>
+										</th>
 										<th></th>
 									</tr>
 								</thead>
@@ -224,14 +229,15 @@ class DiscountWise_Admin_Rule_Form {
 										<tr class="dw-tier-row">
 											<td><input type="number" name="dw_tier_min[]" min="1" step="1" class="small-text" value="<?php echo esc_attr( isset( $tier['min'] ) ? $tier['min'] : '' ); ?>"></td>
 											<td><input type="number" name="dw_tier_max[]" min="1" step="1" class="small-text" value="<?php echo esc_attr( isset( $tier['max'] ) ? $tier['max'] : '' ); ?>"></td>
-											<td><input type="number" name="dw_tier_amount[]" min="0" step="0.01" class="small-text" value="<?php echo esc_attr( isset( $tier['amount'] ) ? $tier['amount'] : '' ); ?>"></td>
+											<td><input type="number" name="dw_tier_amount[]" min="0" step="0.01" class="small-text" value="<?php echo esc_attr( isset( $tier[ $tier_number ] ) ? $tier[ $tier_number ] : '' ); ?>"></td>
 											<td><button type="button" class="button-link dw-remove-tier" aria-label="<?php esc_attr_e( 'Remove tier', 'discountwise' ); ?>">&times;</button></td>
 										</tr>
 									<?php endforeach; ?>
 								</tbody>
 							</table>
 							<button type="button" class="button" id="dw-add-tier"><?php esc_html_e( 'Add tier', 'discountwise' ); ?></button>
-							<p class="description"><?php esc_html_e( 'Example: buy 3 to 7, get 10. Buy 8 or more, get 20. Applies to the cart line quantity.', 'discountwise' ); ?></p>
+							<p class="description dw-tier-off"<?php echo 'price' === $tier_type ? ' style="display:none;"' : ''; ?>><?php esc_html_e( 'Example: buy 3 to 7, get 10. Buy 8 or more, get 20. Applies to the cart line quantity.', 'discountwise' ); ?></p>
+							<p class="description dw-tier-price"<?php echo 'price' === $tier_type ? '' : ' style="display:none;"'; ?>><?php esc_html_e( 'Example: buy 3 to 7, pay 10 each. Buy 8 or more, pay 9 each. Applies to the cart line quantity.', 'discountwise' ); ?></p>
 						</td>
 					</tr>
 
@@ -478,8 +484,8 @@ class DiscountWise_Admin_Rule_Form {
 		);
 
 		if ( 'quantity_tiers' === $type ) {
-			$config['tier_type'] = ( isset( $_POST['dw_tier_type'] ) && 'fixed' === sanitize_key( wp_unslash( $_POST['dw_tier_type'] ) ) ) ? 'fixed' : 'percentage';
-			$config['tiers']     = $this->parse_tiers();
+			$config['tier_type'] = $this->tier_type( isset( $_POST['dw_tier_type'] ) ? sanitize_key( wp_unslash( $_POST['dw_tier_type'] ) ) : '' );
+			$config['tiers']     = $this->parse_tiers( $config['tier_type'] );
 			if ( empty( $config['tiers'] ) ) {
 				$admin_ui->notice( 'warning', __( 'No valid quantity tiers were entered, so this rule will not apply yet.', 'discountwise' ) );
 			}
@@ -539,12 +545,21 @@ class DiscountWise_Admin_Rule_Form {
 	}
 
 	/**
+	 * @param mixed $value Stored or posted value.
+	 * @return string What the numbers in the tiers are: 'percentage', 'fixed' (an amount off) or 'price' (the price itself).
+	 */
+	private function tier_type( $value ) {
+		return in_array( $value, array( 'fixed', 'price' ), true ) ? $value : 'percentage';
+	}
+
+	/**
 	 * Zip the dw_tier_* POST arrays into tier rows (validated again at
-	 * compile time).
+	 * compile time). A price is kept under "price", a discount under "amount".
 	 *
+	 * @param string $tier_type See tier_type().
 	 * @return array[]
 	 */
-	private function parse_tiers() {
+	private function parse_tiers( $tier_type ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- caller verified the nonce.
 		$mins    = isset( $_POST['dw_tier_min'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['dw_tier_min'] ) ) : array();
 		$maxes   = isset( $_POST['dw_tier_max'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['dw_tier_max'] ) ) : array();
@@ -562,9 +577,9 @@ class DiscountWise_Admin_Rule_Form {
 			}
 
 			$tiers[] = array(
-				'min'    => $min,
-				'max'    => $max,
-				'amount' => $amount,
+				'min' => $min,
+				'max' => $max,
+				( 'price' === $tier_type ? 'price' : 'amount' ) => $amount,
 			);
 		}
 

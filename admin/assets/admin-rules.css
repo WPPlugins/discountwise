@@ -280,10 +280,13 @@
 	border-radius: 8px !important;
 }
 
-.dw-add-btn .dashicons {
+/* WordPress puts the icon of a button on a line made for bigger icons, which pushes this one down.
+   Here the button's own flex box centers it. */
+.dw-page-head .button.dw-add-btn .dashicons {
 	font-size: 17px;
 	width: 17px;
 	height: 17px;
+	line-height: 1;
 }
 
 .dw-cards-ui .dw-mode-hint {
@@ -382,13 +385,17 @@
 	flex-wrap: wrap;
 }
 
+/* A chip can hold several category names: on a phone it wraps inside its card, as a neat box. */
 .dw-chip {
+	box-sizing: border-box;
+	max-width: 100%;
 	font-size: 11px;
 	font-weight: 500;
 	padding: 2px 9px;
-	border-radius: 999px;
+	border-radius: 10px;
 	background: #f0f0f1;
 	color: #50575e;
+	overflow-wrap: anywhere;
 }
 
 .dw-card-actions {
@@ -567,7 +574,7 @@ body[class*="_page_discountwise"] textarea {
 	border: 1px solid #dcdcde;
 	box-shadow: none;
 	padding: 6px 11px;
-	background: #fff;
+	background-color: #fff;
 	color: #1d2327;
 }
 
@@ -577,6 +584,14 @@ body[class*="_page_discountwise"] input[type="datetime-local"],
 body[class*="_page_discountwise"] input[type="search"],
 body[class*="_page_discountwise"] select:not([multiple]) {
 	min-height: 38px;
+	line-height: 24px;
+}
+
+/* A list's arrow is a picture WordPress puts in its background: never use the short "background" on
+   a list, it takes the arrow off. The words get the room beside it. */
+body[class*="_page_discountwise"] select:not([multiple]) {
+	padding-block: 6px;
+	padding-inline: 11px 28px;
 }
 
 body[class*="_page_discountwise"] input:focus,
@@ -688,6 +703,29 @@ body[class*="_page_discountwise"] .dw-tester-table {
 		min-width: 0;
 		width: 100%;
 	}
+
+	/* Lists are as wide as the screen here: WordPress's own 24px for the arrow keep the longest choice whole on a 390px phone. */
+	body[class*="_page_discountwise"] select:not([multiple]) {
+		padding-inline-end: 24px;
+	}
+}
+
+/* On a phone the switch and the buttons left 40 to 70px for a card's words. They go under the
+   words, the switch in line with them, so a rule's name and its categories stay readable. */
+@media screen and (max-width: 600px) {
+	.dw-card {
+		flex-wrap: wrap;
+	}
+
+	.dw-card-actions {
+		flex: 1 0 100%;
+		box-sizing: border-box;
+		padding-inline-start: 102px;
+	}
+
+	.dw-card-actions > :first-child {
+		margin-inline-end: auto;
+	}
 }
 
 /* On a narrow phone the soft card around each form took 52px of the screen, and the longest
@@ -741,7 +779,7 @@ body[class*="_page_discountwise"] .dw-pro-locked textarea:disabled,
 body[class*="_page_discountwise"] .dw-pro-locked select:disabled,
 body[class*="_page_discountwise"] .dtc-locked-row input:disabled,
 body[class*="_page_discountwise"] .dtc-locked-row select:disabled {
-	background: #f6f7f7;
+	background-color: #f6f7f7;
 	border-color: #dcdcde;
 	color: #50575e;
 	opacity: 1;
@@ -833,6 +871,45 @@ body[class*="_page_discountwise"] .dw-pro-page > h1 .dw-pro-badge {
 
 .dw-pro-cta {
 	margin: 22px 0 0;
+}
+
+/* Pro's "Migrate from another plugin" box (1.0.3). */
+.dw-pro-panel p.dw-pro-found {
+	color: #1d2327;
+	font-weight: 600;
+}
+
+/* The source Pro reads, shown like a locked field. Plain words, so on a phone they wrap
+   instead of being cut the way a list box cuts its choice. */
+.dw-pro-panel p.dw-pro-source {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+}
+
+.dw-pro-source-label {
+	color: #50575e;
+}
+
+.dw-pro-source-value {
+	max-width: 100%;
+	padding: 5px 10px;
+	color: #50575e;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	cursor: not-allowed;
+}
+
+/* The locked button and the link: side by side, and on a phone the link starts on the
+   same left edge as everything else in the box. */
+.dw-pro-panel p.dw-pro-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 18px;
+	margin: 0;
 }
 
 /* Reports (the same cards Pro shows) */
